@@ -1,0 +1,59 @@
+{
+  "receipt_id": "RCPT-20261204-0003",
+  "kind": "FIRM_QUOTE_RECEIPT",
+  "issued_at": "2026-12-04T10:00:00+08:00",
+  "customer_id": "CUST_A",
+  "customer_name": "甲",
+  "inquiry_id": "INQ-20261204-0003",
+  "commitment_id": "CMT-20261204-0003",
+  "title": "确定报价回单 CMT-20261204-0003（甲 90.0CALL）",
+  "fields": {
+    "commitment_id": "CMT-20261204-0003",
+    "service_mode": "FIRM_TIME_LIMITED",
+    "state": "FIRM_QUOTED",
+    "customer": {
+      "id": "CUST_A",
+      "name": "甲",
+      "group": "GRP_A"
+    },
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 90.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "quoted_price": 10.023559,
+    "price_side": "ask",
+    "band_unit": {
+      "bid": 10.009656,
+      "mid": 10.015936,
+      "ask": 10.023559
+    },
+    "surface_version_id": "SV-20261218-V1",
+    "patch_hash": "PATCH-28A963DFA007",
+    "valid_from": "2026-12-04T10:00:00+08:00",
+    "valid_until": "2026-12-04T12:00:00+08:00",
+    "protection": "FIRM_PRICE_LOCKED",
+    "occupation_window": {
+      "from": "2026-12-04T10:00:00+08:00",
+      "until": "2026-12-04T12:00:00+08:00",
+      "minutes": 120
+    },
+    "risk_line": "LIC-DAY-ONE",
+    "occupation": {
+      "occupation_id": "OCC-0002",
+      "line_id": "LIC-DAY-ONE",
+      "commitment_id": "CMT-20261204-0003",
+      "kind": "FIRM_QUOTE",
+      "risk_units": 98.5464,
+      "status": "HELD",
+      "reserved_at": "2026-12-04T10:00:00+08:00",
+      "expires_at": "2026-12-04T12:00:00+08:00",
+      "released_at": null,
+      "release_reason": null
+    },
+    "rights_note": "报价在有效期内对客户锁定曲面版本与价格；发行即占用名额与风险；客户确认则转成交，到期未确认则失效并释放占用。"
+  },
+  "receipt_hash": "RCPT-dc7feb42733be2cc"
+}

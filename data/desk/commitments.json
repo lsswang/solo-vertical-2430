@@ -1,0 +1,765 @@
+[
+  {
+    "commitment_id": "CMT-20261204-0001",
+    "state": "FILLED",
+    "customer_id": "CUST_D",
+    "customer_name": "丁（演练客群）",
+    "group": "GRP_DRILL",
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 100.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "quoted_price": 1.614174,
+    "price_side": "ask",
+    "band_unit": {
+      "bid": 1.456712,
+      "mid": 1.535444,
+      "ask": 1.614174
+    },
+    "surface_version_id": "SV-20261218-V1",
+    "patch_hash": "PATCH-28A963DFA007",
+    "risk_line_id": "LIC-DRILL",
+    "occupation_id": "OCC-0001",
+    "issued_at": "2026-12-04T09:10:00+08:00",
+    "valid_from": "2026-12-04T09:10:00+08:00",
+    "valid_until": "2026-12-04T10:10:00+08:00",
+    "kind": "FIRM_QUOTE",
+    "service_mode": "FIRM_TIME_LIMITED",
+    "source_inquiry_id": "INQ-20261204-0001",
+    "lineage_id": "INQ-20261204-0001",
+    "idem_key": "DRILL-MID-BOOK-0001",
+    "band_snapshot": {
+      "contract": {
+        "expiry": "2026-12-18",
+        "strike": 100.0,
+        "option_type": "CALL",
+        "qty": 1,
+        "multiplier": 1.0
+      },
+      "market_time": "2026-12-04T09:10:00+08:00",
+      "surface_version_id": "SV-20261218-V1",
+      "patch_hash": "PATCH-28A963DFA007",
+      "source": "EXCH-FEED/AM-20261204 (有来源的原带)",
+      "domain": {
+        "version_id": "SV-20261218-V1",
+        "patch_hash": "PATCH-28A963DFA007",
+        "expiry": "2026-12-18",
+        "forward": 100.0,
+        "min_strike": 90,
+        "max_strike": 110,
+        "anchor_strikes": [
+          90,
+          100,
+          110
+        ],
+        "effective_anchor_rows": [
+          {
+            "strike": 90,
+            "effective_at": "2026-12-04T09:00:03+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          },
+          {
+            "strike": 100,
+            "effective_at": "2026-12-04T09:00:00+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          },
+          {
+            "strike": 110,
+            "effective_at": "2026-12-04T09:00:07+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          }
+        ],
+        "extrapolation": "FORBIDDEN"
+      },
+      "pricing_inputs": {
+        "forward": 100.0,
+        "rate": 0.02,
+        "day_count": "ACT/365",
+        "t_years": 0.03902207
+      },
+      "vol_legs": {
+        "bid_vol": 0.185,
+        "ask_vol": 0.205,
+        "mid_vol": 0.195,
+        "basis_bid": "anchor",
+        "basis_ask": "anchor",
+        "interpolation_segment": null
+      },
+      "greeks": {
+        "price": 1.535444,
+        "delta": 0.507287,
+        "gamma": 0.10346675,
+        "vega": 7.873099,
+        "d1": 0.01926,
+        "d2": -0.01926,
+        "t_years": 0.03902207,
+        "sigma": 0.195,
+        "forward": 100.0,
+        "strike": 100.0,
+        "rate": 0.02
+      },
+      "band_unit": {
+        "bid": 1.456712,
+        "mid": 1.535444,
+        "ask": 1.614174
+      },
+      "band_total": {
+        "bid": 1.4567,
+        "mid": 1.5354,
+        "ask": 1.6142
+      },
+      "impact_usage": {
+        "risk_units": 50.7287,
+        "delta": 0.507287,
+        "gamma": 0.10346675,
+        "vega_per_vol_point": 0.078731,
+        "notional": 10000.0,
+        "convention": "risk_units = |Delta_mid| * F * qty * multiplier (delta-equivalent risk charge on the posted line)"
+      },
+      "formula": "Black76 CALL: C=e^-rT(F N(d1)-K N(d2)); d1=(ln(F/K)+0.5 sigma^2 T)/(sigma sqrt T)"
+    },
+    "current_qty": 2.0,
+    "receipt_ids": [
+      "RCPT-20261204-0001",
+      "RCPT-20261204-0002"
+    ],
+    "amendments": [
+      {
+        "amendment_id": "AMD-0001",
+        "at": "2026-12-04T09:20:00+08:00",
+        "reason": "客户改量 1 -> 2",
+        "old_qty": 1.0,
+        "new_qty": 2.0,
+        "unit_price_locked": 1.614174,
+        "new_total_band": {
+          "bid": 2.9134,
+          "mid": 3.0709,
+          "ask": 3.2283
+        },
+        "old_risk_units": 50.7287,
+        "new_risk_units": 101.4574,
+        "idem_key": "DRILL-AMEND-QTY-1"
+      }
+    ],
+    "original_booking": {
+      "commitment_id": "CMT-20261204-0001",
+      "state": "FIRM_QUOTED",
+      "customer_id": "CUST_D",
+      "customer_name": "丁（演练客群）",
+      "group": "GRP_DRILL",
+      "contract": {
+        "expiry": "2026-12-18",
+        "strike": 100.0,
+        "option_type": "CALL",
+        "qty": 1,
+        "multiplier": 1.0
+      },
+      "quoted_price": 1.614174,
+      "price_side": "ask",
+      "band_unit": {
+        "bid": 1.456712,
+        "mid": 1.535444,
+        "ask": 1.614174
+      },
+      "surface_version_id": "SV-20261218-V1",
+      "patch_hash": "PATCH-28A963DFA007",
+      "risk_line_id": "LIC-DRILL",
+      "occupation_id": "OCC-0001",
+      "issued_at": "2026-12-04T09:10:00+08:00",
+      "valid_from": "2026-12-04T09:10:00+08:00",
+      "valid_until": "2026-12-04T10:10:00+08:00"
+    },
+    "created_at": "2026-12-04T09:10:00+08:00",
+    "updated_at": "2026-12-04T09:20:00+08:00",
+    "events": [
+      {
+        "at": "2026-12-04T09:10:00+08:00",
+        "type": "QUOTE_ISSUED",
+        "detail": {
+          "price": 1.614174,
+          "price_side": "ask",
+          "surface_version_id": "SV-20261218-V1",
+          "patch_hash": "PATCH-28A963DFA007",
+          "valid_until": "2026-12-04T10:10:00+08:00",
+          "occupation_id": "OCC-0001",
+          "risk_units": 50.7287,
+          "note": "先以中档 100 与有足够盘内风险的许可办成一笔"
+        }
+      },
+      {
+        "at": "2026-12-04T09:12:00+08:00",
+        "type": "CUSTOMER_CONFIRMED",
+        "idem_key": "DRILL-MID-BOOK-0001:accept",
+        "detail": {
+          "confirmed_by": "丁",
+          "accepted_price": 1.614174,
+          "surface_version_id": "SV-20261218-V1",
+          "note": "客户确认，签成成交"
+        }
+      },
+      {
+        "at": "2026-12-04T09:20:00+08:00",
+        "type": "QTY_AMENDED",
+        "idem_key": "DRILL-AMEND-QTY-1",
+        "detail": {
+          "amendment_id": "AMD-0001",
+          "at": "2026-12-04T09:20:00+08:00",
+          "reason": "客户改量 1 -> 2",
+          "old_qty": 1.0,
+          "new_qty": 2.0,
+          "unit_price_locked": 1.614174,
+          "new_total_band": {
+            "bid": 2.9134,
+            "mid": 3.0709,
+            "ask": 3.2283
+          },
+          "old_risk_units": 50.7287,
+          "new_risk_units": 101.4574,
+          "idem_key": "DRILL-AMEND-QTY-1"
+        }
+      }
+    ]
+  },
+  {
+    "commitment_id": "CMT-20261204-0003",
+    "state": "EXPIRED",
+    "customer_id": "CUST_A",
+    "customer_name": "甲",
+    "group": "GRP_A",
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 90.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "quoted_price": 10.023559,
+    "price_side": "ask",
+    "band_unit": {
+      "bid": 10.009656,
+      "mid": 10.015936,
+      "ask": 10.023559
+    },
+    "surface_version_id": "SV-20261218-V1",
+    "patch_hash": "PATCH-28A963DFA007",
+    "risk_line_id": "LIC-DAY-ONE",
+    "occupation_id": "OCC-0002",
+    "issued_at": "2026-12-04T10:00:00+08:00",
+    "valid_from": "2026-12-04T10:00:00+08:00",
+    "valid_until": "2026-12-04T12:00:00+08:00",
+    "kind": "FIRM_QUOTE",
+    "service_mode": "FIRM_TIME_LIMITED",
+    "source_inquiry_id": "INQ-20261204-0003",
+    "lineage_id": "INQ-20261204-0003",
+    "idem_key": "A-FIRM-90-UNTIL-1200",
+    "band_snapshot": {
+      "contract": {
+        "expiry": "2026-12-18",
+        "strike": 90.0,
+        "option_type": "CALL",
+        "qty": 1,
+        "multiplier": 1.0
+      },
+      "market_time": "2026-12-04T10:00:00+08:00",
+      "surface_version_id": "SV-20261218-V1",
+      "patch_hash": "PATCH-28A963DFA007",
+      "source": "EXCH-FEED/AM-20261204 (有来源的原带)",
+      "domain": {
+        "version_id": "SV-20261218-V1",
+        "patch_hash": "PATCH-28A963DFA007",
+        "expiry": "2026-12-18",
+        "forward": 100.0,
+        "min_strike": 90,
+        "max_strike": 110,
+        "anchor_strikes": [
+          90,
+          100,
+          110
+        ],
+        "effective_anchor_rows": [
+          {
+            "strike": 90,
+            "effective_at": "2026-12-04T09:00:03+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          },
+          {
+            "strike": 100,
+            "effective_at": "2026-12-04T09:00:00+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          },
+          {
+            "strike": 110,
+            "effective_at": "2026-12-04T09:00:07+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          }
+        ],
+        "extrapolation": "FORBIDDEN"
+      },
+      "pricing_inputs": {
+        "forward": 100.0,
+        "rate": 0.02,
+        "day_count": "ACT/365",
+        "t_years": 0.038926941
+      },
+      "vol_legs": {
+        "bid_vol": 0.235,
+        "ask_vol": 0.255,
+        "mid_vol": 0.245,
+        "basis_bid": "anchor",
+        "basis_ask": "anchor",
+        "interpolation_segment": null
+      },
+      "greeks": {
+        "price": 10.015936,
+        "delta": 0.985464,
+        "gamma": 0.00727171,
+        "vega": 0.69351,
+        "d1": 2.203819,
+        "d2": 2.15548,
+        "t_years": 0.038926941,
+        "sigma": 0.245,
+        "forward": 100.0,
+        "strike": 90.0,
+        "rate": 0.02
+      },
+      "band_unit": {
+        "bid": 10.009656,
+        "mid": 10.015936,
+        "ask": 10.023559
+      },
+      "band_total": {
+        "bid": 10.0097,
+        "mid": 10.0159,
+        "ask": 10.0236
+      },
+      "impact_usage": {
+        "risk_units": 98.5464,
+        "delta": 0.985464,
+        "gamma": 0.00727171,
+        "vega_per_vol_point": 0.006935,
+        "notional": 9000.0,
+        "convention": "risk_units = |Delta_mid| * F * qty * multiplier (delta-equivalent risk charge on the posted line)"
+      },
+      "formula": "Black76 CALL: C=e^-rT(F N(d1)-K N(d2)); d1=(ln(F/K)+0.5 sigma^2 T)/(sigma sqrt T)"
+    },
+    "current_qty": 1,
+    "receipt_ids": [
+      "RCPT-20261204-0003",
+      "RCPT-20261204-0006"
+    ],
+    "amendments": [],
+    "original_booking": {
+      "commitment_id": "CMT-20261204-0003",
+      "state": "FIRM_QUOTED",
+      "customer_id": "CUST_A",
+      "customer_name": "甲",
+      "group": "GRP_A",
+      "contract": {
+        "expiry": "2026-12-18",
+        "strike": 90.0,
+        "option_type": "CALL",
+        "qty": 1,
+        "multiplier": 1.0
+      },
+      "quoted_price": 10.023559,
+      "price_side": "ask",
+      "band_unit": {
+        "bid": 10.009656,
+        "mid": 10.015936,
+        "ask": 10.023559
+      },
+      "surface_version_id": "SV-20261218-V1",
+      "patch_hash": "PATCH-28A963DFA007",
+      "risk_line_id": "LIC-DAY-ONE",
+      "occupation_id": "OCC-0002",
+      "issued_at": "2026-12-04T10:00:00+08:00",
+      "valid_from": "2026-12-04T10:00:00+08:00",
+      "valid_until": "2026-12-04T12:00:00+08:00"
+    },
+    "created_at": "2026-12-04T10:00:00+08:00",
+    "updated_at": "2026-12-04T12:00:00+08:00",
+    "events": [
+      {
+        "at": "2026-12-04T10:00:00+08:00",
+        "type": "QUOTE_ISSUED",
+        "detail": {
+          "price": 10.023559,
+          "price_side": "ask",
+          "surface_version_id": "SV-20261218-V1",
+          "patch_hash": "PATCH-28A963DFA007",
+          "valid_until": "2026-12-04T12:00:00+08:00",
+          "occupation_id": "OCC-0002",
+          "risk_units": 98.5464,
+          "note": "按原锚出售有效期内确定报价：10:00-12:00，占当日唯一名额"
+        }
+      },
+      {
+        "at": "2026-12-04T12:00:00+08:00",
+        "type": "QUOTE_EXPIRED",
+        "detail": {
+          "reason": "validity window elapsed",
+          "valid_until": "2026-12-04T12:00:00+08:00",
+          "occupation_released": "OCC-0002"
+        }
+      }
+    ]
+  },
+  {
+    "commitment_id": "CMT-20261204-0005",
+    "kind": "CONDITIONAL_QUOTE",
+    "service_mode": "CONDITIONAL_QUEUE",
+    "state": "CONDITIONAL_SUSPENDED",
+    "customer_id": "CUST_B",
+    "customer_name": "乙",
+    "group": "GRP_B",
+    "contract": {
+      "expiry": "2027-01-15",
+      "strike": 121.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "current_qty": 1,
+    "quoted_price": 0.345923,
+    "price_side": "ask",
+    "band_snapshot": {
+      "contract": {
+        "expiry": "2027-01-15",
+        "strike": 121.0,
+        "option_type": "CALL",
+        "qty": 1,
+        "multiplier": 1.0
+      },
+      "market_time": "2026-12-04T11:05:00+08:00",
+      "surface_version_id": "SV-20270115-V2",
+      "patch_hash": "PATCH-A468C40A025A",
+      "source": "EXCH-FEED/JUMP-1100-CORRECTION",
+      "domain": {
+        "version_id": "SV-20270115-V2",
+        "patch_hash": "PATCH-A468C40A025A",
+        "expiry": "2027-01-15",
+        "forward": 108.0,
+        "min_strike": 99,
+        "max_strike": 121,
+        "anchor_strikes": [
+          99,
+          110,
+          121
+        ],
+        "effective_anchor_rows": [
+          {
+            "strike": 99,
+            "effective_at": "2026-12-04T11:00:00+08:00",
+            "source": "EXCH-FEED/JUMP-1100-CORRECTION"
+          },
+          {
+            "strike": 110,
+            "effective_at": "2026-12-04T11:00:00+08:00",
+            "source": "EXCH-FEED/JUMP-1100-CORRECTION"
+          },
+          {
+            "strike": 121,
+            "effective_at": "2026-12-04T11:00:00+08:00",
+            "source": "EXCH-FEED/JUMP-1100-CORRECTION"
+          }
+        ],
+        "extrapolation": "FORBIDDEN"
+      },
+      "pricing_inputs": {
+        "forward": 108.0,
+        "rate": 0.02,
+        "day_count": "ACT/365",
+        "t_years": 0.115515601
+      },
+      "vol_legs": {
+        "bid_vol": 0.22,
+        "ask_vol": 0.24,
+        "mid_vol": 0.23,
+        "basis_bid": "anchor",
+        "basis_ask": "anchor",
+        "interpolation_segment": null
+      },
+      "greeks": {
+        "price": 0.289794,
+        "delta": 0.078369,
+        "gamma": 0.01732708,
+        "vega": 5.369592,
+        "d1": -1.414889,
+        "d2": -1.493061,
+        "t_years": 0.115515601,
+        "sigma": 0.22999999999999998,
+        "forward": 108.0,
+        "strike": 121.0,
+        "rate": 0.02
+      },
+      "band_unit": {
+        "bid": 0.238594,
+        "mid": 0.289794,
+        "ask": 0.345923
+      },
+      "band_total": {
+        "bid": 0.2386,
+        "mid": 0.2898,
+        "ask": 0.3459
+      },
+      "impact_usage": {
+        "risk_units": 8.4639,
+        "delta": 0.078369,
+        "gamma": 0.01732708,
+        "vega_per_vol_point": 0.053696,
+        "notional": 13068.0,
+        "convention": "risk_units = |Delta_mid| * F * qty * multiplier (delta-equivalent risk charge on the posted line)"
+      },
+      "formula": "Black76 CALL: C=e^-rT(F N(d1)-K N(d2)); d1=(ln(F/K)+0.5 sigma^2 T)/(sigma sqrt T)"
+    },
+    "surface_version_id": "SV-20270115-V2",
+    "patch_hash": "PATCH-A468C40A025A",
+    "risk_line_id": "LIC-DAY-ONE",
+    "occupation_id": null,
+    "source_inquiry_id": "INQ-20261204-0004",
+    "lineage_id": "INQ-20261204-0004",
+    "blocked_by": "CMT-20261204-0003",
+    "block_reason": "当日唯一承诺名额被甲 10:00-12:00 的有效确定报价占用；风险余额亦不足两笔合计",
+    "capacity_gate": {
+      "ok": false,
+      "reasons": [
+        "RISK_BUDGET_EXHAUSTED: need 8.4639 risk units, remaining 1.4536 (capacity 100.0, held 98.5464)",
+        "SLOT_FULL: holding slots 1/1 already occupied by live commitments"
+      ],
+      "line": {
+        "line_id": "LIC-DAY-ONE",
+        "name": "当日 A/B 单笔承诺名额",
+        "customer_group": "GRP_DESK_DAY",
+        "risk_capacity": 100.0,
+        "risk_remaining": 1.4536,
+        "slot_capacity": 1,
+        "slot_used": 1,
+        "created_at": "2026-12-04T08:50:00+08:00",
+        "note": "当天只够承诺其中一笔：1 个持有名额 + 100 风险单位"
+      },
+      "held_risk": 98.5464,
+      "slots_used": 1,
+      "need_risk": 8.4639
+    },
+    "idem_key": "B-COND-121-QUEUE-0001",
+    "receipt_ids": [
+      "RCPT-20261204-0004"
+    ],
+    "amendments": [],
+    "original_booking": null,
+    "valid_from": "2026-12-04T11:09:00+08:00",
+    "valid_until": null,
+    "created_at": "2026-12-04T11:09:00+08:00",
+    "updated_at": "2026-12-04T11:09:00+08:00",
+    "events": [
+      {
+        "at": "2026-12-04T11:09:00+08:00",
+        "type": "CONDITIONAL_QUOTE_SUSPENDED",
+        "detail": {
+          "band_unit": {
+            "bid": 0.238594,
+            "mid": 0.289794,
+            "ask": 0.345923
+          },
+          "surface_version_id": "SV-20270115-V2",
+          "blocked_by": "CMT-20261204-0003",
+          "reason": "当日唯一承诺名额被甲 10:00-12:00 的有效确定报价占用；风险余额亦不足两笔合计",
+          "gate_ok": false,
+          "gate_reasons": [
+            "RISK_BUDGET_EXHAUSTED: need 8.4639 risk units, remaining 1.4536 (capacity 100.0, held 98.5464)",
+            "SLOT_FULL: holding slots 1/1 already occupied by live commitments"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "commitment_id": "CMT-20261204-0006",
+    "state": "FILLED",
+    "customer_id": "CUST_B",
+    "customer_name": "乙",
+    "group": "GRP_B",
+    "contract": {
+      "expiry": "2027-01-15",
+      "strike": 121.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "quoted_price": 0.34523,
+    "price_side": "ask",
+    "band_unit": {
+      "bid": 0.238066,
+      "mid": 0.289184,
+      "ask": 0.34523
+    },
+    "surface_version_id": "SV-20270115-V2",
+    "patch_hash": "PATCH-A468C40A025A",
+    "risk_line_id": "LIC-DAY-ONE",
+    "occupation_id": "OCC-0003",
+    "issued_at": "2026-12-04T12:05:00+08:00",
+    "valid_from": "2026-12-04T12:05:00+08:00",
+    "valid_until": "2026-12-04T14:05:00+08:00",
+    "kind": "FIRM_QUOTE",
+    "service_mode": "FIRM_TIME_LIMITED",
+    "source_inquiry_id": "INQ-20261204-0004",
+    "lineage_id": "INQ-20261204-0004",
+    "idem_key": "B-NEW-121-BOOK-0001",
+    "band_snapshot": {
+      "contract": {
+        "expiry": "2027-01-15",
+        "strike": 121.0,
+        "option_type": "CALL",
+        "qty": 1,
+        "multiplier": 1.0
+      },
+      "market_time": "2026-12-04T12:05:00+08:00",
+      "surface_version_id": "SV-20270115-V2",
+      "patch_hash": "PATCH-A468C40A025A",
+      "source": "EXCH-FEED/JUMP-1100-CORRECTION",
+      "domain": {
+        "version_id": "SV-20270115-V2",
+        "patch_hash": "PATCH-A468C40A025A",
+        "expiry": "2027-01-15",
+        "forward": 108.0,
+        "min_strike": 99,
+        "max_strike": 121,
+        "anchor_strikes": [
+          99,
+          110,
+          121
+        ],
+        "effective_anchor_rows": [
+          {
+            "strike": 99,
+            "effective_at": "2026-12-04T11:00:00+08:00",
+            "source": "EXCH-FEED/JUMP-1100-CORRECTION"
+          },
+          {
+            "strike": 110,
+            "effective_at": "2026-12-04T11:00:00+08:00",
+            "source": "EXCH-FEED/JUMP-1100-CORRECTION"
+          },
+          {
+            "strike": 121,
+            "effective_at": "2026-12-04T11:00:00+08:00",
+            "source": "EXCH-FEED/JUMP-1100-CORRECTION"
+          }
+        ],
+        "extrapolation": "FORBIDDEN"
+      },
+      "pricing_inputs": {
+        "forward": 108.0,
+        "rate": 0.02,
+        "day_count": "ACT/365",
+        "t_years": 0.115401446
+      },
+      "vol_legs": {
+        "bid_vol": 0.22,
+        "ask_vol": 0.24,
+        "mid_vol": 0.23,
+        "basis_bid": "anchor",
+        "basis_ask": "anchor",
+        "interpolation_segment": null
+      },
+      "greeks": {
+        "price": 0.289184,
+        "delta": 0.078261,
+        "gamma": 0.01731758,
+        "vega": 5.361346,
+        "d1": -1.415627,
+        "d2": -1.49376,
+        "t_years": 0.115401446,
+        "sigma": 0.22999999999999998,
+        "forward": 108.0,
+        "strike": 121.0,
+        "rate": 0.02
+      },
+      "band_unit": {
+        "bid": 0.238066,
+        "mid": 0.289184,
+        "ask": 0.34523
+      },
+      "band_total": {
+        "bid": 0.2381,
+        "mid": 0.2892,
+        "ask": 0.3452
+      },
+      "impact_usage": {
+        "risk_units": 8.4522,
+        "delta": 0.078261,
+        "gamma": 0.01731758,
+        "vega_per_vol_point": 0.053613,
+        "notional": 13068.0,
+        "convention": "risk_units = |Delta_mid| * F * qty * multiplier (delta-equivalent risk charge on the posted line)"
+      },
+      "formula": "Black76 CALL: C=e^-rT(F N(d1)-K N(d2)); d1=(ln(F/K)+0.5 sigma^2 T)/(sigma sqrt T)"
+    },
+    "current_qty": 1,
+    "receipt_ids": [
+      "RCPT-20261204-0007",
+      "RCPT-20261204-0008"
+    ],
+    "amendments": [],
+    "original_booking": {
+      "commitment_id": "CMT-20261204-0006",
+      "state": "FIRM_QUOTED",
+      "customer_id": "CUST_B",
+      "customer_name": "乙",
+      "group": "GRP_B",
+      "contract": {
+        "expiry": "2027-01-15",
+        "strike": 121.0,
+        "option_type": "CALL",
+        "qty": 1,
+        "multiplier": 1.0
+      },
+      "quoted_price": 0.34523,
+      "price_side": "ask",
+      "band_unit": {
+        "bid": 0.238066,
+        "mid": 0.289184,
+        "ask": 0.34523
+      },
+      "surface_version_id": "SV-20270115-V2",
+      "patch_hash": "PATCH-A468C40A025A",
+      "risk_line_id": "LIC-DAY-ONE",
+      "occupation_id": "OCC-0003",
+      "issued_at": "2026-12-04T12:05:00+08:00",
+      "valid_from": "2026-12-04T12:05:00+08:00",
+      "valid_until": "2026-12-04T14:05:00+08:00"
+    },
+    "created_at": "2026-12-04T12:05:00+08:00",
+    "updated_at": "2026-12-04T12:06:00+08:00",
+    "events": [
+      {
+        "at": "2026-12-04T12:05:00+08:00",
+        "type": "QUOTE_ISSUED",
+        "detail": {
+          "price": 0.34523,
+          "price_side": "ask",
+          "surface_version_id": "SV-20270115-V2",
+          "patch_hash": "PATCH-A468C40A025A",
+          "valid_until": "2026-12-04T14:05:00+08:00",
+          "occupation_id": "OCC-0003",
+          "risk_units": 8.4522,
+          "note": "交一条用新到期日录入并办成客户确认的命令"
+        }
+      },
+      {
+        "at": "2026-12-04T12:06:00+08:00",
+        "type": "CUSTOMER_CONFIRMED",
+        "idem_key": "B-NEW-121-BOOK-0001:accept",
+        "detail": {
+          "confirmed_by": "乙",
+          "accepted_price": 0.34523,
+          "surface_version_id": "SV-20270115-V2",
+          "note": "客户确认，签成成交"
+        }
+      }
+    ]
+  }
+]

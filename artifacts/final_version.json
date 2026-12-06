@@ -1,0 +1,154 @@
+{
+  "commitment_id": "CMT-20261204-0006",
+  "customer": {
+    "id": "CUST_B",
+    "name": "乙",
+    "group": "GRP_B"
+  },
+  "state": "FILLED",
+  "contract": {
+    "expiry": "2027-01-15",
+    "strike": 121.0,
+    "option_type": "CALL",
+    "qty": 1,
+    "multiplier": 1.0
+  },
+  "quoted_price": 0.34523,
+  "price_side": "ask",
+  "surface_version": {
+    "version_id": "SV-20270115-V2",
+    "expiry": "2027-01-15",
+    "forward": 108.0,
+    "published_at": "2026-12-04T11:00:00+08:00",
+    "source": "EXCH-FEED/JUMP-1100-CORRECTION",
+    "status": "ACTIVE",
+    "patch_hash": "PATCH-A468C40A025A",
+    "hash_verified": true,
+    "anchor_strikes": [
+      99,
+      110,
+      121
+    ],
+    "anchors": [
+      {
+        "strike": 99,
+        "bid_vol": 0.23,
+        "ask_vol": 0.25,
+        "effective_at": "2026-12-04T11:00:00+08:00",
+        "tier": "low"
+      },
+      {
+        "strike": 110,
+        "bid_vol": 0.19,
+        "ask_vol": 0.21,
+        "effective_at": "2026-12-04T11:00:00+08:00",
+        "tier": "mid"
+      },
+      {
+        "strike": 121,
+        "bid_vol": 0.22,
+        "ask_vol": 0.24,
+        "effective_at": "2026-12-04T11:00:00+08:00",
+        "tier": "high"
+      }
+    ],
+    "rate": 0.02,
+    "day_count": "ACT/365"
+  },
+  "band_snapshot": {
+    "contract": {
+      "expiry": "2027-01-15",
+      "strike": 121.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "market_time": "2026-12-04T12:05:00+08:00",
+    "surface_version_id": "SV-20270115-V2",
+    "patch_hash": "PATCH-A468C40A025A",
+    "source": "EXCH-FEED/JUMP-1100-CORRECTION",
+    "domain": {
+      "version_id": "SV-20270115-V2",
+      "patch_hash": "PATCH-A468C40A025A",
+      "expiry": "2027-01-15",
+      "forward": 108.0,
+      "min_strike": 99,
+      "max_strike": 121,
+      "anchor_strikes": [
+        99,
+        110,
+        121
+      ],
+      "effective_anchor_rows": [
+        {
+          "strike": 99,
+          "effective_at": "2026-12-04T11:00:00+08:00",
+          "source": "EXCH-FEED/JUMP-1100-CORRECTION"
+        },
+        {
+          "strike": 110,
+          "effective_at": "2026-12-04T11:00:00+08:00",
+          "source": "EXCH-FEED/JUMP-1100-CORRECTION"
+        },
+        {
+          "strike": 121,
+          "effective_at": "2026-12-04T11:00:00+08:00",
+          "source": "EXCH-FEED/JUMP-1100-CORRECTION"
+        }
+      ],
+      "extrapolation": "FORBIDDEN"
+    },
+    "pricing_inputs": {
+      "forward": 108.0,
+      "rate": 0.02,
+      "day_count": "ACT/365",
+      "t_years": 0.115401446
+    },
+    "vol_legs": {
+      "bid_vol": 0.22,
+      "ask_vol": 0.24,
+      "mid_vol": 0.23,
+      "basis_bid": "anchor",
+      "basis_ask": "anchor",
+      "interpolation_segment": null
+    },
+    "greeks": {
+      "price": 0.289184,
+      "delta": 0.078261,
+      "gamma": 0.01731758,
+      "vega": 5.361346,
+      "d1": -1.415627,
+      "d2": -1.49376,
+      "t_years": 0.115401446,
+      "sigma": 0.22999999999999998,
+      "forward": 108.0,
+      "strike": 121.0,
+      "rate": 0.02
+    },
+    "band_unit": {
+      "bid": 0.238066,
+      "mid": 0.289184,
+      "ask": 0.34523
+    },
+    "band_total": {
+      "bid": 0.2381,
+      "mid": 0.2892,
+      "ask": 0.3452
+    },
+    "impact_usage": {
+      "risk_units": 8.4522,
+      "delta": 0.078261,
+      "gamma": 0.01731758,
+      "vega_per_vol_point": 0.053613,
+      "notional": 13068.0,
+      "convention": "risk_units = |Delta_mid| * F * qty * multiplier (delta-equivalent risk charge on the posted line)"
+    },
+    "formula": "Black76 CALL: C=e^-rT(F N(d1)-K N(d2)); d1=(ln(F/K)+0.5 sigma^2 T)/(sigma sqrt T)"
+  },
+  "risk": {
+    "line_id": "LIC-DAY-ONE",
+    "occupation_id": "OCC-0003"
+  },
+  "lineage_id": "INQ-20261204-0004",
+  "source_inquiry_id": "INQ-20261204-0004"
+}

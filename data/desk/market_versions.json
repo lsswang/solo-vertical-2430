@@ -1,0 +1,146 @@
+[
+  {
+    "version_id": "SV-20261218-V1",
+    "expiry": "2026-12-18",
+    "forward": 100.0,
+    "rate": 0.02,
+    "day_count": "ACT/365",
+    "anchors": [
+      {
+        "strike": 90,
+        "bid_vol": 0.235,
+        "ask_vol": 0.255,
+        "effective_at": "2026-12-04T09:00:03+08:00",
+        "tier": "low"
+      },
+      {
+        "strike": 100,
+        "bid_vol": 0.185,
+        "ask_vol": 0.205,
+        "effective_at": "2026-12-04T09:00:00+08:00",
+        "tier": "mid"
+      },
+      {
+        "strike": 110,
+        "bid_vol": 0.215,
+        "ask_vol": 0.235,
+        "effective_at": "2026-12-04T09:00:07+08:00",
+        "tier": "high"
+      }
+    ],
+    "published_at": "2026-12-04T09:00:00+08:00",
+    "source": "EXCH-FEED/AM-20261204 (有来源的原带)",
+    "note": "平日档：远期100；三档锚 90/100/110",
+    "patch_hash": "PATCH-28A963DFA007",
+    "canonical_sha256": "28a963dfa00755cbd16df79a7fec9fdcff765693f0f4255afd49937b10cd87f3",
+    "status": "SUPERSEDED"
+  },
+  {
+    "version_id": "SV-20270115-V1",
+    "expiry": "2027-01-15",
+    "forward": 103.5,
+    "rate": 0.02,
+    "day_count": "ACT/365",
+    "anchors": [
+      {
+        "strike": 96,
+        "bid_vol": 0.22,
+        "ask_vol": 0.24,
+        "effective_at": "2026-12-04T09:00:02+08:00",
+        "tier": "low"
+      },
+      {
+        "strike": 105,
+        "bid_vol": 0.18,
+        "ask_vol": 0.2,
+        "effective_at": "2026-12-04T09:00:00+08:00",
+        "tier": "mid"
+      },
+      {
+        "strike": 114,
+        "bid_vol": 0.21,
+        "ask_vol": 0.23,
+        "effective_at": "2026-12-04T09:00:05+08:00",
+        "tier": "high"
+      }
+    ],
+    "published_at": "2026-12-04T09:00:00+08:00",
+    "source": "EXCH-FEED/AM-20261204",
+    "note": "远月档（错期限目标）：锚 96/105/114",
+    "patch_hash": "PATCH-E7C3A511BC1F",
+    "canonical_sha256": "e7c3a511bc1fc042175c7d0373fecae6efadd55a85b7543b98ac83c37b92e83f",
+    "status": "SUPERSEDED"
+  },
+  {
+    "version_id": "SV-20261218-V2",
+    "expiry": "2026-12-18",
+    "forward": 110.0,
+    "rate": 0.02,
+    "day_count": "ACT/365",
+    "anchors": [
+      {
+        "strike": 99,
+        "bid_vol": 0.22,
+        "ask_vol": 0.24,
+        "effective_at": "2026-12-04T11:00:00+08:00",
+        "tier": "low"
+      },
+      {
+        "strike": 110,
+        "bid_vol": 0.18,
+        "ask_vol": 0.2,
+        "effective_at": "2026-12-04T11:00:00+08:00",
+        "tier": "mid"
+      },
+      {
+        "strike": 121,
+        "bid_vol": 0.21,
+        "ask_vol": 0.23,
+        "effective_at": "2026-12-04T11:00:00+08:00",
+        "tier": "high"
+      }
+    ],
+    "published_at": "2026-12-04T11:00:00+08:00",
+    "source": "EXCH-FEED/JUMP-1100-CORRECTION (远期跳新档+波幅更正)",
+    "note": "11:00 新档：锚范围 99-121；90 翼无新带支持",
+    "patch_hash": "PATCH-0D22FBB7EC4B",
+    "canonical_sha256": "0d22fbb7ec4bb6c24ddb490b1dfc174ede1d71756c940d347181e4c990423c47",
+    "status": "ACTIVE"
+  },
+  {
+    "version_id": "SV-20270115-V2",
+    "expiry": "2027-01-15",
+    "forward": 108.0,
+    "rate": 0.02,
+    "day_count": "ACT/365",
+    "anchors": [
+      {
+        "strike": 99,
+        "bid_vol": 0.23,
+        "ask_vol": 0.25,
+        "effective_at": "2026-12-04T11:00:00+08:00",
+        "tier": "low"
+      },
+      {
+        "strike": 110,
+        "bid_vol": 0.19,
+        "ask_vol": 0.21,
+        "effective_at": "2026-12-04T11:00:00+08:00",
+        "tier": "mid"
+      },
+      {
+        "strike": 121,
+        "bid_vol": 0.22,
+        "ask_vol": 0.24,
+        "effective_at": "2026-12-04T11:00:00+08:00",
+        "tier": "high"
+      }
+    ],
+    "published_at": "2026-12-04T11:00:00+08:00",
+    "source": "EXCH-FEED/JUMP-1100-CORRECTION",
+    "note": "新到期日同期跳档：锚范围 99-121；121 为新高档锚",
+    "patch_hash": "PATCH-A468C40A025A",
+    "canonical_sha256": "a468c40a025a288977cfad6ee7c41831838c618299ecb1b2947e1da9d72b2e4d",
+    "status": "ACTIVE"
+  }
+]

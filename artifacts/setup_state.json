@@ -1,0 +1,117 @@
+{
+  "path": "PATH1_FIRM_QUOTE_CHOSEN",
+  "store": "/workspace/data/desk",
+  "drill_mid_commitment": "CMT-20261204-0001",
+  "drill_history_event_types": [
+    "QUOTE_ISSUED",
+    "CUSTOMER_CONFIRMED",
+    "QTY_AMENDED"
+  ],
+  "wrong_expiry": {
+    "patch_moved": {
+      "ok": false,
+      "error_type": "DomainError",
+      "message": "SURFACE_EXPIRY_MISMATCH: patch SV-20261218-V1 is bound to expiry 2026-12-18, contract asks 2027-01-15; a patch cannot be moved to another tenor"
+    },
+    "wing_on_wrong_tenor": {
+      "ok": false,
+      "error_type": "DomainError",
+      "message": "OUTSIDE_CALIBRATION_DOMAIN: strike 90.0 not in [96, 114] on SV-20270115-V1 (expiry 2027-01-15); no wing extrapolation"
+    },
+    "book_attempt": {
+      "ok": false,
+      "error_type": "DomainError",
+      "message": "SURFACE_EXPIRY_MISMATCH: patch SV-20261218-V1 is bound to expiry 2026-12-18, contract asks 2027-01-15; a patch cannot be moved to another tenor"
+    },
+    "no_commitment_created": true
+  },
+  "risk_bottom": {
+    "valuation_ok": true,
+    "band_ask": 1.613349,
+    "gate": {
+      "ok": false,
+      "reasons": [
+        "RISK_BUDGET_EXHAUSTED: need 50.7284 risk units, remaining 0.0 (capacity 1000.0, held 0)"
+      ]
+    },
+    "quote": {
+      "ok": false,
+      "error_type": "RiskError",
+      "message": "RISK_BUDGET_EXHAUSTED: need 50.7283 risk units, remaining 0.0 (capacity 1000.0, held 0)"
+    },
+    "no_commitment_created": true
+  },
+  "inq_a": "INQ-20261204-0003",
+  "cmt_a": "CMT-20261204-0003",
+  "rcpt_a": "RCPT-20261204-0003",
+  "post_jump_check": {
+    "k90_on_v2_at_1101": {
+      "ok": false,
+      "error_type": "DomainError",
+      "message": "OUTSIDE_CALIBRATION_DOMAIN: strike 90.0 not in [99, 121] on SV-20261218-V2 (expiry 2026-12-18); no wing extrapolation"
+    },
+    "k90_pinned_V1_reproduced_at_1101": {
+      "band_unit": {
+        "bid": 10.009483,
+        "mid": 10.015707,
+        "ask": 10.023266
+      },
+      "equals_quote_snapshot": false
+    },
+    "version_lookup_A_hash_verified": true
+  },
+  "inq_b": "INQ-20261204-0004",
+  "cmt_b_conditional": "CMT-20261204-0005",
+  "rcpt_b": "RCPT-20261204-0004",
+  "renew_a_receipt": "RCPT-20261204-0005",
+  "expired_at_noon": [
+    {
+      "commitment_id": "CMT-20261204-0003",
+      "receipt_id": "RCPT-20261204-0006"
+    }
+  ],
+  "final_command_argv": [
+    "python3",
+    "-m",
+    "desk.cli",
+    "--store",
+    "data/desk",
+    "commitment",
+    "book",
+    "--customer-id",
+    "CUST_B",
+    "--customer-name",
+    "乙",
+    "--group",
+    "GRP_B",
+    "--expiry",
+    "2027-01-15",
+    "--strike",
+    "121",
+    "--qty",
+    "1",
+    "--risk-line",
+    "LIC-DAY-ONE",
+    "--at",
+    "2026-12-04T12:05:00+08:00",
+    "--confirm-at",
+    "2026-12-04T12:06:00+08:00",
+    "--confirmed-by",
+    "乙",
+    "--surface",
+    "SV-20270115-V2",
+    "--idem-key",
+    "B-NEW-121-BOOK-0001",
+    "--source-inquiry",
+    "INQ-20261204-0004",
+    "--valid-minutes",
+    "120",
+    "--note",
+    "交一条用新到期日录入并办成客户确认的命令"
+  ],
+  "final_command_shell": "python3 \\\n  -m \\\n  desk.cli \\\n  --store \\\n  data/desk \\\n  commitment \\\n  book \\\n  --customer-id \\\n  CUST_B \\\n  --customer-name \\\n  乙 \\\n  --group \\\n  GRP_B \\\n  --expiry \\\n  2027-01-15 \\\n  --strike \\\n  121 \\\n  --qty \\\n  1 \\\n  --risk-line \\\n  LIC-DAY-ONE \\\n  --at \\\n  2026-12-04T12:05:00+08:00 \\\n  --confirm-at \\\n  2026-12-04T12:06:00+08:00 \\\n  --confirmed-by \\\n  乙 \\\n  --surface \\\n  SV-20270115-V2 \\\n  --idem-key \\\n  B-NEW-121-BOOK-0001 \\\n  --source-inquiry \\\n  INQ-20261204-0004 \\\n  --valid-minutes \\\n  120 \\\n  --note \\\n  交一条用新到期日录入并办成客户确认的命令",
+  "artifacts": {
+    "final_book": "/workspace/artifacts/final_book.json",
+    "final_version": "/workspace/artifacts/final_version.json"
+  }
+}

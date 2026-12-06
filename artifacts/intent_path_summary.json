@@ -1,0 +1,37 @@
+{
+  "path": "PATH2_INTENT_FIRST_ALTERNATIVE",
+  "intent_A": {
+    "commitment_id": "INT-20261204-0001",
+    "receipt_id": "RCPT-20261204-0001",
+    "occupation": null
+  },
+  "book_B": {
+    "commitment_id": "CMT-20261204-0002",
+    "receipt_ids": [
+      "RCPT-20261204-0002",
+      "RCPT-20261204-0003"
+    ],
+    "surface_version_id": "SV-20270115-V2",
+    "patch_hash": "PATCH-A468C40A025A",
+    "hash_verified": true,
+    "price": 0.345865
+  },
+  "renew_A": {
+    "receipt_id": "RCPT-20261204-0004",
+    "rights": {
+      "kind": "INTENT_OR_INDICATIVE_ONLY",
+      "rule": "no firm price was locked; the first intent and its band snapshot are retained with lineage priority; signing is only possible where the then-current surface calibrates"
+    },
+    "current_basis": {
+      "ok": false,
+      "error": "DomainError",
+      "message": "OUTSIDE_CALIBRATION_DOMAIN: strike 90.0 not in [99, 121] on SV-20261218-V2 (expiry 2026-12-18); no wing extrapolation"
+    }
+  },
+  "receipts": [
+    "RCPT-20261204-0001",
+    "RCPT-20261204-0002",
+    "RCPT-20261204-0003",
+    "RCPT-20261204-0004"
+  ]
+}

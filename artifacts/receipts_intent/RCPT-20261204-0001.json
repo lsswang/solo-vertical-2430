@@ -1,0 +1,42 @@
+{
+  "receipt_id": "RCPT-20261204-0001",
+  "kind": "INTENT_RECEIPT",
+  "issued_at": "2026-12-04T09:50:00+08:00",
+  "customer_id": "CUST_A",
+  "customer_name": "甲",
+  "inquiry_id": "INQ-20261204-0001",
+  "commitment_id": "INT-20261204-0001",
+  "title": "意向回单 INT-20261204-0001（甲 90.0CALL）",
+  "fields": {
+    "commitment_id": "INT-20261204-0001",
+    "service_mode": "INTENT_FIRST",
+    "state": "INTENT",
+    "customer": {
+      "id": "CUST_A",
+      "name": "甲",
+      "group": "GRP_A"
+    },
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 90.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "quoted_price": null,
+    "price_side": null,
+    "band_unit": {
+      "bid": 10.009699,
+      "mid": 10.015993,
+      "ask": 10.023631
+    },
+    "surface_version_id": "SV-20261218-V1",
+    "patch_hash": "PATCH-28A963DFA007",
+    "valid_from": "2026-12-04T09:50:00+08:00",
+    "valid_until": null,
+    "protection": "NONE_INTENT_ONLY",
+    "occupation": null,
+    "rights_note": "留存首次意向与当时曲面片；等当前曲面对该档有据时再签成交；翼外不补猜。"
+  },
+  "receipt_hash": "RCPT-603a2dbb8473d74d"
+}

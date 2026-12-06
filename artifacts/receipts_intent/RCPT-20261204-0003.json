@@ -1,0 +1,43 @@
+{
+  "receipt_id": "RCPT-20261204-0003",
+  "kind": "FILL_RECEIPT",
+  "issued_at": "2026-12-04T11:20:00+08:00",
+  "customer_id": "CUST_B",
+  "customer_name": "乙",
+  "inquiry_id": "INQ-20261204-0002",
+  "commitment_id": "CMT-20261204-0002",
+  "title": "成交回单 CMT-20261204-0002（乙 确认）",
+  "fields": {
+    "commitment_id": "CMT-20261204-0002",
+    "service_mode": "FIRM_TIME_LIMITED",
+    "state": "FILLED",
+    "customer": {
+      "id": "CUST_B",
+      "name": "乙",
+      "group": "GRP_B"
+    },
+    "contract": {
+      "expiry": "2027-01-15",
+      "strike": 121.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "quoted_price": 0.345865,
+    "price_side": "ask",
+    "band_unit": {
+      "bid": 0.23855,
+      "mid": 0.289743,
+      "ask": 0.345865
+    },
+    "surface_version_id": "SV-20270115-V2",
+    "patch_hash": "PATCH-A468C40A025A",
+    "valid_from": "2026-12-04T11:10:00+08:00",
+    "valid_until": "2026-12-04T13:10:00+08:00",
+    "fill_price": 0.345865,
+    "fill_total": 0.3459,
+    "occupation_status": "CONVERTED_TO_TRADE_CHARGE",
+    "idem_key": "INT-PATH-B-BOOK-0001:accept"
+  },
+  "receipt_hash": "RCPT-6a305a2f14ec79c0"
+}

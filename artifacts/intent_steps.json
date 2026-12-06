@@ -1,0 +1,40 @@
+[
+  {
+    "n": 1,
+    "title": "PATH2-01 甲 90 仅收意向（回单，无占用）",
+    "payload": {
+      "intent_id": "INT-20261204-0001",
+      "receipt": "RCPT-20261204-0001",
+      "occupation_id": null,
+      "archived_band": {
+        "bid": 10.009699,
+        "mid": 10.015993,
+        "ask": 10.023631
+      }
+    },
+    "expected_failure": false
+  },
+  {
+    "n": 2,
+    "title": "PATH2-02 乙 121 新曲面有据 -> 一条命令录入新到期日并客户确认成交",
+    "payload": {
+      "commitment_id": "CMT-20261204-0002",
+      "state": "FILLED",
+      "price": 0.345865,
+      "version": "SV-20270115-V2",
+      "hash_verified": true
+    },
+    "expected_failure": false
+  },
+  {
+    "n": 3,
+    "title": "PATH2-03 甲旧意向重来：仅存档证据与谱系优先权；90 当前无域，不能签",
+    "payload": {
+      "rights_kind": "INTENT_OR_INDICATIVE_ONLY",
+      "current_basis_ok": false,
+      "message": "OUTSIDE_CALIBRATION_DOMAIN: strike 90.0 not in [99, 121] on SV-20261218-V2 (expiry 2026-12-18); no wing extrapolation",
+      "receipt": "RCPT-20261204-0004"
+    },
+    "expected_failure": true
+  }
+]

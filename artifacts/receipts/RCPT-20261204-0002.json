@@ -1,0 +1,43 @@
+{
+  "receipt_id": "RCPT-20261204-0002",
+  "kind": "FILL_RECEIPT",
+  "issued_at": "2026-12-04T09:12:00+08:00",
+  "customer_id": "CUST_D",
+  "customer_name": "丁（演练客群）",
+  "inquiry_id": "INQ-20261204-0001",
+  "commitment_id": "CMT-20261204-0001",
+  "title": "成交回单 CMT-20261204-0001（丁（演练客群） 确认）",
+  "fields": {
+    "commitment_id": "CMT-20261204-0001",
+    "service_mode": "FIRM_TIME_LIMITED",
+    "state": "FILLED",
+    "customer": {
+      "id": "CUST_D",
+      "name": "丁（演练客群）",
+      "group": "GRP_DRILL"
+    },
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 100.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "quoted_price": 1.614174,
+    "price_side": "ask",
+    "band_unit": {
+      "bid": 1.456712,
+      "mid": 1.535444,
+      "ask": 1.614174
+    },
+    "surface_version_id": "SV-20261218-V1",
+    "patch_hash": "PATCH-28A963DFA007",
+    "valid_from": "2026-12-04T09:10:00+08:00",
+    "valid_until": "2026-12-04T10:10:00+08:00",
+    "fill_price": 1.614174,
+    "fill_total": 1.6142,
+    "occupation_status": "CONVERTED_TO_TRADE_CHARGE",
+    "idem_key": "DRILL-MID-BOOK-0001:accept"
+  },
+  "receipt_hash": "RCPT-b37b1291e9b49f73"
+}

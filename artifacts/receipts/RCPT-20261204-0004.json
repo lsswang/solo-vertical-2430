@@ -1,0 +1,51 @@
+{
+  "receipt_id": "RCPT-20261204-0004",
+  "kind": "CONDITIONAL_QUOTE_RECEIPT",
+  "issued_at": "2026-12-04T11:09:00+08:00",
+  "customer_id": "CUST_B",
+  "customer_name": "乙",
+  "inquiry_id": "INQ-20261204-0004",
+  "commitment_id": "CMT-20261204-0005",
+  "title": "带条件报价/挂起回单 CMT-20261204-0005（乙 121.0CALL）",
+  "fields": {
+    "commitment_id": "CMT-20261204-0005",
+    "service_mode": "CONDITIONAL_QUEUE",
+    "state": "CONDITIONAL_SUSPENDED",
+    "customer": {
+      "id": "CUST_B",
+      "name": "乙",
+      "group": "GRP_B"
+    },
+    "contract": {
+      "expiry": "2027-01-15",
+      "strike": 121.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "quoted_price": 0.345923,
+    "price_side": "ask",
+    "band_unit": {
+      "bid": 0.238594,
+      "mid": 0.289794,
+      "ask": 0.345923
+    },
+    "surface_version_id": "SV-20270115-V2",
+    "patch_hash": "PATCH-A468C40A025A",
+    "valid_from": "2026-12-04T11:09:00+08:00",
+    "valid_until": null,
+    "protection": "INDICATIVE_BAND_ONLY_NO_PRICE_LOCK",
+    "occupation": null,
+    "blocked_by": "CMT-20261204-0003",
+    "block_reason": "当日唯一承诺名额被甲 10:00-12:00 的有效确定报价占用；风险余额亦不足两笔合计",
+    "capacity_gate": {
+      "ok": false,
+      "reasons": [
+        "RISK_BUDGET_EXHAUSTED: need 8.4639 risk units, remaining 1.4536 (capacity 100.0, held 98.5464)",
+        "SLOT_FULL: holding slots 1/1 already occupied by live commitments"
+      ]
+    },
+    "queue_rights": "保留询价序号与当时曲面带；待占用释放或新风险线可用时，可凭本回单/原询价按当时或锁定规则转确定报价并确认。"
+  },
+  "receipt_hash": "RCPT-4216075bdcd10093"
+}

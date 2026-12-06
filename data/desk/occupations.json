@@ -1,0 +1,40 @@
+[
+  {
+    "occupation_id": "OCC-0001",
+    "line_id": "LIC-DRILL",
+    "commitment_id": "CMT-20261204-0001",
+    "kind": "FIRM_QUOTE",
+    "risk_units": 101.4574,
+    "status": "CONVERTED",
+    "reserved_at": "2026-12-04T09:10:00+08:00",
+    "expires_at": "2026-12-04T10:10:00+08:00",
+    "released_at": null,
+    "release_reason": null,
+    "converted_at": "2026-12-04T09:12:00+08:00"
+  },
+  {
+    "occupation_id": "OCC-0002",
+    "line_id": "LIC-DAY-ONE",
+    "commitment_id": "CMT-20261204-0003",
+    "kind": "FIRM_QUOTE",
+    "risk_units": 98.5464,
+    "status": "RELEASED",
+    "reserved_at": "2026-12-04T10:00:00+08:00",
+    "expires_at": "2026-12-04T12:00:00+08:00",
+    "released_at": "2026-12-04T12:00:00+08:00",
+    "release_reason": "validity window elapsed"
+  },
+  {
+    "occupation_id": "OCC-0003",
+    "line_id": "LIC-DAY-ONE",
+    "commitment_id": "CMT-20261204-0006",
+    "kind": "FIRM_QUOTE",
+    "risk_units": 8.4522,
+    "status": "CONVERTED",
+    "reserved_at": "2026-12-04T12:05:00+08:00",
+    "expires_at": "2026-12-04T14:05:00+08:00",
+    "released_at": null,
+    "release_reason": null,
+    "converted_at": "2026-12-04T12:06:00+08:00"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "receipt_id": "RCPT-20261204-0006",
+  "kind": "EXPIRY_RECEIPT",
+  "issued_at": "2026-12-04T12:00:00+08:00",
+  "customer_id": "CUST_A",
+  "customer_name": "甲",
+  "inquiry_id": "INQ-20261204-0003",
+  "commitment_id": "CMT-20261204-0003",
+  "title": "失效回单 CMT-20261204-0003",
+  "fields": {
+    "commitment_id": "CMT-20261204-0003",
+    "service_mode": "FIRM_TIME_LIMITED",
+    "state": "EXPIRED",
+    "customer": {
+      "id": "CUST_A",
+      "name": "甲",
+      "group": "GRP_A"
+    },
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 90.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "quoted_price": 10.023559,
+    "price_side": "ask",
+    "band_unit": {
+      "bid": 10.009656,
+      "mid": 10.015936,
+      "ask": 10.023559
+    },
+    "surface_version_id": "SV-20261218-V1",
+    "patch_hash": "PATCH-28A963DFA007",
+    "valid_from": "2026-12-04T10:00:00+08:00",
+    "valid_until": "2026-12-04T12:00:00+08:00",
+    "reason": "validity window elapsed",
+    "occupation_released": "OCC-0002"
+  },
+  "receipt_hash": "RCPT-f88a79397d4bd642"
+}
