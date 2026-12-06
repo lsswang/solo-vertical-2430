@@ -183,6 +183,7 @@
       "lineage_id": "INQ-20261204-0003",
       "first_inquiry_id": "INQ-20261204-0003",
       "first_recorded_at": "2026-12-04T09:45:00+08:00",
+      "closed_at_recheck": [],
       "archived_surface_version_id": "SV-20261218-V1",
       "archived_patch_hash": "PATCH-28A963DFA007",
       "archived_band_unit": {
@@ -217,5 +218,5 @@
       "message": "OUTSIDE_CALIBRATION_DOMAIN: strike 90.0 not in [99, 121] on SV-20261218-V2 (expiry 2026-12-18); no wing extrapolation"
     }
   },
-  "receipt_hash": "RCPT-95ef81cc63498830"
+  "receipt_hash": "RCPT-5fdc66720c0599a9"
 }

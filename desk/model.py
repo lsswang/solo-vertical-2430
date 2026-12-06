@@ -70,6 +70,10 @@ class JsonStore:
       risk_lines.json        -> list[RiskLine dict]
       receipts.json          -> list[Receipt dict]
       counters.json          -> id sequences
+
+    The seat-fee billing layer (desk.billing) adds its own optional documents
+    (guarantee_intervals / team_rates / wallets / wallet_journal /
+    exemptions / payments) and creates them lazily via BillingService.
     """
 
     FILES = ("market_versions", "inquiries", "commitments", "occupations",

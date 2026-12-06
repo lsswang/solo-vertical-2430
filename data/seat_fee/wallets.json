@@ -1,0 +1,30 @@
+[
+  {
+    "wallet_id": "WAL-CUST_A",
+    "owner_type": "CUSTOMER_RESEARCH_GROUP",
+    "customer_id": "CUST_A",
+    "customer_name": "甲",
+    "group_id": "GRP_A",
+    "group_name": "Alpha 研究组",
+    "currency": "PAPER_BC",
+    "opening_balance": 1000.0,
+    "balance": 880.0,
+    "status": "OPEN",
+    "created_at": "2026-12-04T08:50:00+08:00",
+    "note": ""
+  },
+  {
+    "wallet_id": "WAL-CUST_B",
+    "owner_type": "CUSTOMER_RESEARCH_GROUP",
+    "customer_id": "CUST_B",
+    "customer_name": "乙",
+    "group_id": "GRP_B",
+    "group_name": "Beta 研究组",
+    "currency": "PAPER_BC",
+    "opening_balance": 1000.0,
+    "balance": 990.0,
+    "status": "OPEN",
+    "created_at": "2026-12-04T08:50:00+08:00",
+    "note": ""
+  }
+]

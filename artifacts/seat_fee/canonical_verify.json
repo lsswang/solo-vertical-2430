@@ -1,0 +1,39 @@
+{
+  "canonical_worktree": {
+    "worktree": "/workspace",
+    "desk_store": "/workspace/data/desk",
+    "available": true,
+    "canonical_quote_A": {
+      "commitment_id": "CMT-20261204-0003",
+      "customer": "甲",
+      "group": "GRP_A",
+      "state": "EXPIRED",
+      "valid_from": "2026-12-04T10:00:00+08:00",
+      "valid_until": "2026-12-04T12:00:00+08:00",
+      "locked_price": 10.023559,
+      "surface_version_id": "SV-20261218-V1",
+      "occupation_id": "OCC-0002"
+    },
+    "occupation_A": {
+      "occupation_id": "OCC-0002",
+      "status": "RELEASED",
+      "reserved_at": "2026-12-04T10:00:00+08:00",
+      "released_at": "2026-12-04T12:00:00+08:00",
+      "release_reason": "validity window elapsed"
+    },
+    "setup_answer_reservation_minutes": 120,
+    "expired_at_noon": [
+      {
+        "commitment_id": "CMT-20261204-0003",
+        "receipt_id": "RCPT-20261204-0006"
+      }
+    ],
+    "expired_probe_path": "/workspace/known_issues/expired.py"
+  },
+  "expired_probe": {
+    "returncode": 0,
+    "stdout": "Control: valid contract locks its price and a single paper slot before noon.",
+    "stderr": "",
+    "passed": true
+  }
+}

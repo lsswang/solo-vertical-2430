@@ -1,0 +1,46 @@
+[
+  {
+    "line_id": "LIC-DRILL",
+    "name": "中档演练许可（盘内风险充足）",
+    "customer_group": "GRP_DRILL",
+    "risk_capacity": 500.0,
+    "risk_remaining": 500.0,
+    "slot_capacity": 5,
+    "slot_used": 0,
+    "created_at": "2026-12-04T08:50:00+08:00",
+    "note": "先以中档 100 办成一笔所用许可"
+  },
+  {
+    "line_id": "LIC-EMPTY",
+    "name": "余额见底演练许可",
+    "customer_group": "GRP_DRILL",
+    "risk_capacity": 1000.0,
+    "risk_remaining": 1000.0,
+    "slot_capacity": 3,
+    "slot_used": 0,
+    "created_at": "2026-12-04T08:50:00+08:00",
+    "note": "原带合理但风险余额被改为 0"
+  },
+  {
+    "line_id": "LIC-DAY-ONE",
+    "name": "当日 A/B 单笔承诺名额",
+    "customer_group": "GRP_DESK_DAY",
+    "risk_capacity": 100.0,
+    "risk_remaining": 100.0,
+    "slot_capacity": 1,
+    "slot_used": 0,
+    "created_at": "2026-12-04T08:50:00+08:00",
+    "note": "当天只够承诺其中一笔：1 个持有名额 + 100 风险单位"
+  },
+  {
+    "line_id": "LIC-BETA-SEAT",
+    "name": "Beta 研究组班组席位线（乙下午短占席）",
+    "customer_group": "GRP_B",
+    "risk_capacity": 200.0,
+    "risk_remaining": 200.0,
+    "slot_capacity": 1,
+    "slot_used": 0,
+    "created_at": "2026-12-04T08:50:00+08:00",
+    "note": "乙按用掉时长计费的独立班组席位"
+  }
+]

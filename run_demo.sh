@@ -14,6 +14,13 @@ mkdir -p artifacts
 
   echo
   echo "################################################################"
+  echo "# 0b) expiry mini-test: an expired quote must end at the ordinary"
+  echo "#     inquiry entry while the on-time return keeps its lock"
+  echo "################################################################"
+  python3 known_issues/expired.py
+
+  echo
+  echo "################################################################"
   echo "# 1) Path-1 timeline setup (drills + A/B conflict through 12:00)"
   echo "################################################################"
   python3 -m desk.scenario setup

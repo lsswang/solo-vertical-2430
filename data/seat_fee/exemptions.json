@@ -1,0 +1,116 @@
+[
+  {
+    "exemption_id": "EXM-B-STANDING",
+    "kind": "STANDING_GROUP",
+    "origin": "PREEXISTING",
+    "customer_id": "CUST_B",
+    "customer_name": "乙",
+    "group_id": "GRP_B",
+    "group_name": "Beta 研究组",
+    "benefit_type": "PERCENT_DISCOUNT",
+    "benefit_value": 0.5,
+    "status": "ACTIVE",
+    "granted_at": "2026-12-01T09:00:00+08:00",
+    "effective_from": "2026-12-01T09:00:00+08:00",
+    "valid_until": "2026-12-31T23:59:59+08:00",
+    "scope": {
+      "group_id": "GRP_B",
+      "rule": "班组既有席位费常年五折"
+    },
+    "condition": null,
+    "lost_at": null,
+    "revoked_at": null,
+    "revoke_reason": null,
+    "applied_payment_ids": [
+      "PAY-20261204-0003"
+    ],
+    "idem_key": "EXM-B-STANDING-20261201",
+    "note": "既有减免：上午窗口内不得事后拿走",
+    "events": [
+      {
+        "at": "2026-12-01T09:00:00+08:00",
+        "type": "EXEMPTION_RECORDED",
+        "detail": {
+          "kind": "STANDING_GROUP",
+          "origin": "PREEXISTING",
+          "status": "ACTIVE",
+          "benefit_type": "PERCENT_DISCOUNT",
+          "benefit_value": 0.5,
+          "condition": null
+        }
+      },
+      {
+        "at": "2026-12-04T13:16:00+08:00",
+        "type": "EXEMPTION_APPLIED",
+        "detail": {
+          "payment_id": "PAY-20261204-0003",
+          "interval_id": "SEAT-20261204-0002",
+          "discount_amount": 10.0
+        }
+      }
+    ]
+  },
+  {
+    "exemption_id": "EXM-A-NEW-AM",
+    "kind": "QUOTE_PERIOD_CONDITIONAL",
+    "origin": "MORNING_NEW",
+    "customer_id": "CUST_A",
+    "customer_name": "甲",
+    "group_id": "GRP_A",
+    "group_name": "Alpha 研究组",
+    "benefit_type": "FULL_WAIVER",
+    "benefit_value": 1.0,
+    "status": "REVOKED",
+    "granted_at": "2026-12-04T10:05:00+08:00",
+    "effective_from": "2026-12-04T10:00:00+08:00",
+    "valid_until": "2026-12-04T12:00:00+08:00",
+    "scope": {
+      "commitment_id": "CMT-20261204-0001",
+      "interval_window": [
+        "2026-12-04T10:00:00+08:00",
+        "2026-12-04T12:00:00+08:00"
+      ],
+      "risk_line_id": "LIC-DAY-ONE"
+    },
+    "condition": "面向本报价期的一次性席位全额减免；窗口归账前核验有效保价区间真实闭合，且资格在归账时点未被收费方撤销；先记为有条件承诺，之后按甲合同预收整段再收退",
+    "lost_at": "2026-12-04T13:25:00+08:00",
+    "revoked_at": "2026-12-04T13:25:00+08:00",
+    "revoke_reason": "收费窗口复核：上午唯一新减免的有条件承诺所附研究组席位资质核验未通过，资格自 13:25 起失去；SEAT-A 占席条件（10:00-12:00/120 分钟/OCC/LIC-DAY-ONE）不变",
+    "applied_payment_ids": [],
+    "idem_key": "EXM-A-NEW-AM-2430",
+    "note": "上午仅有一笔新减免",
+    "events": [
+      {
+        "at": "2026-12-04T10:05:00+08:00",
+        "type": "EXEMPTION_RECORDED",
+        "detail": {
+          "kind": "QUOTE_PERIOD_CONDITIONAL",
+          "origin": "MORNING_NEW",
+          "status": "CONDITIONAL_COMMITMENT",
+          "benefit_type": "FULL_WAIVER",
+          "benefit_value": 1.0,
+          "condition": "面向本报价期的一次性席位全额减免；窗口归账前核验有效保价区间真实闭合，且资格在归账时点未被收费方撤销；先记为有条件承诺，之后按甲合同预收整段再收退"
+        }
+      },
+      {
+        "at": "2026-12-04T13:10:00+08:00",
+        "type": "ELIGIBILITY_PROVISIONALLY_HONORED",
+        "detail": {
+          "payment_id": "PAY-20261204-0002",
+          "note": "窗口按有条件承诺先兑现减免，资格留待复核"
+        }
+      },
+      {
+        "at": "2026-12-04T13:25:00+08:00",
+        "type": "ELIGIBILITY_REVOKED",
+        "idem_key": "WIN-A-REVOKE-1325",
+        "detail": {
+          "reason": "收费窗口复核：上午唯一新减免的有条件承诺所附研究组席位资质核验未通过，资格自 13:25 起失去；SEAT-A 占席条件（10:00-12:00/120 分钟/OCC/LIC-DAY-ONE）不变",
+          "lost_at": "2026-12-04T13:25:00+08:00",
+          "prior_status": "PROVISIONALLY_HONORED"
+        }
+      }
+    ],
+    "honored_at": "2026-12-04T13:10:00+08:00"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "rate_id": "RATE-GRP_A",
+    "group_id": "GRP_A",
+    "group_name": "Alpha 研究组（甲，上午保价席位占用人）",
+    "rate_per_minute": 1.0,
+    "basis": "SEAT_MINUTE",
+    "currency": "PAPER_BC",
+    "effective_at": "2026-12-04T08:50:00+08:00",
+    "note": "甲合同：可按报价整段预收"
+  },
+  {
+    "rate_id": "RATE-GRP_B",
+    "group_id": "GRP_B",
+    "group_name": "Beta 研究组（乙，按用掉时长开账）",
+    "rate_per_minute": 0.8,
+    "basis": "SEAT_MINUTE",
+    "currency": "PAPER_BC",
+    "effective_at": "2026-12-04T08:50:00+08:00",
+    "note": "乙合同：只用掉多少分钟开多少账"
+  },
+  {
+    "rate_id": "RATE-GRP_DESK_DAY",
+    "group_id": "GRP_DESK_DAY",
+    "group_name": "仿真柜当日值班研究组（LIC-DAY-ONE 席位线归属）",
+    "rate_per_minute": 0.5,
+    "basis": "SEAT_MINUTE",
+    "currency": "PAPER_BC",
+    "effective_at": "2026-12-04T08:50:00+08:00",
+    "note": "席位名额/风险线归属班组，不是上午保价费的占用承担方"
+  }
+]

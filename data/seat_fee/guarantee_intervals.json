@@ -1,0 +1,132 @@
+[
+  {
+    "interval_id": "SEAT-20261204-0001",
+    "commitment_id": "CMT-20261204-0001",
+    "quote_receipt_id": "RCPT-20261204-0001",
+    "occupation_id": "OCC-0001",
+    "risk_line_id": "LIC-DAY-ONE",
+    "occupation_released_at": "2026-12-04T12:00:00+08:00",
+    "customer_id": "CUST_A",
+    "customer_name": "甲",
+    "group_id": "GRP_A",
+    "group_name": "Alpha 研究组（甲，上午保价席位占用人）",
+    "wallet_id": "WAL-CUST_A",
+    "contract_term": "PREPAY_FULL_PERIOD",
+    "surface_version_id": "SV-20261218-V1",
+    "locked_price": 10.023559,
+    "started_at": "2026-12-04T10:00:00+08:00",
+    "commitment_started_at": "2026-12-04T10:00:00+08:00",
+    "planned_end_at": "2026-12-04T12:00:00+08:00",
+    "observed_end_at": "2026-12-04T12:00:00+08:00",
+    "end_reason": "NATURAL_EXPIRY",
+    "close_reason_text": "validity window elapsed",
+    "planned_minutes": 120,
+    "actual_used_minutes": 120,
+    "billable_minutes": 120,
+    "shortened_minutes": 0,
+    "status": "BILLED",
+    "billed_payment_id": "PAY-20261204-0001",
+    "renewal_evidence": [],
+    "idem_key": "SEAT-REG-A",
+    "events": [
+      {
+        "at": "2026-12-04T10:00:00+08:00",
+        "type": "INTERVAL_STARTED",
+        "detail": {
+          "commitment_id": "CMT-20261204-0001",
+          "occupation_id": "OCC-0001",
+          "group_id": "GRP_A",
+          "planned_minutes": 120,
+          "locked_price": 10.023559
+        }
+      },
+      {
+        "at": "2026-12-04T12:00:00+08:00",
+        "type": "INTERVAL_CLOSED_FROM_DESK",
+        "detail": {
+          "end_reason": "NATURAL_EXPIRY",
+          "observed_end_at": "2026-12-04T12:00:00+08:00",
+          "actual_used_minutes": 120,
+          "close_reason": "validity window elapsed"
+        }
+      }
+    ],
+    "billed_at": "2026-12-04T13:05:00+08:00"
+  },
+  {
+    "interval_id": "SEAT-20261204-0002",
+    "commitment_id": "CMT-20261204-0002",
+    "quote_receipt_id": "RCPT-20261204-0005",
+    "occupation_id": "OCC-0002",
+    "risk_line_id": "LIC-BETA-SEAT",
+    "occupation_released_at": "2026-12-04T12:45:00+08:00",
+    "customer_id": "CUST_B",
+    "customer_name": "乙",
+    "group_id": "GRP_B",
+    "group_name": "Beta 研究组（乙，按用掉时长开账）",
+    "wallet_id": "WAL-CUST_B",
+    "contract_term": "PAY_AS_USED",
+    "surface_version_id": "SV-20261218-V1",
+    "locked_price": 1.606693,
+    "started_at": "2026-12-04T12:20:00+08:00",
+    "commitment_started_at": "2026-12-04T12:20:00+08:00",
+    "planned_end_at": "2026-12-04T13:20:00+08:00",
+    "observed_end_at": "2026-12-04T12:45:00+08:00",
+    "end_reason": "EARLY_CLOSE",
+    "close_reason_text": "乙续询后确认真实占席结束，提前释放（计划至 13:20，实际 25 分钟）",
+    "planned_minutes": 60,
+    "actual_used_minutes": 25,
+    "billable_minutes": 25,
+    "shortened_minutes": 35,
+    "status": "BILLED",
+    "billed_payment_id": "PAY-20261204-0003",
+    "renewal_evidence": [],
+    "idem_key": "SEAT-REG-B",
+    "events": [
+      {
+        "at": "2026-12-04T12:20:00+08:00",
+        "type": "INTERVAL_STARTED",
+        "detail": {
+          "commitment_id": "CMT-20261204-0002",
+          "occupation_id": "OCC-0002",
+          "group_id": "GRP_B",
+          "planned_minutes": 60,
+          "locked_price": 1.606693
+        }
+      },
+      {
+        "at": "2026-12-04T12:45:00+08:00",
+        "type": "INTERVAL_CLOSED_FROM_DESK",
+        "detail": {
+          "end_reason": "EARLY_CLOSE",
+          "observed_end_at": "2026-12-04T12:45:00+08:00",
+          "actual_used_minutes": 25,
+          "close_reason": "乙续询后确认真实占席结束，提前释放（计划至 13:20，实际 25 分钟）"
+        }
+      },
+      {
+        "at": "2026-12-04T13:15:00+08:00",
+        "type": "OCCUPANCY_SHORTENED",
+        "idem_key": "WIN-B-SHORTEN-1315",
+        "detail": {
+          "from_billable_minutes": 60,
+          "to_billable_minutes": 25,
+          "shortened_minutes": 35,
+          "verified_end_at": "2026-12-04T12:45:00+08:00",
+          "reason": "按占用台账 OCC 释放时间复验：真实占席 12:20-12:45=25 分钟；仅把计费时长由计划 60 缩短为 25，占席条件与任何减免资格保持不变",
+          "unchanged": [
+            "commitment_id",
+            "occupation_id",
+            "risk_line_id",
+            "started_at",
+            "planned_end_at",
+            "group_id",
+            "rate"
+          ]
+        }
+      }
+    ],
+    "verified_occupied_end_at": "2026-12-04T12:45:00+08:00",
+    "billed_at": "2026-12-04T13:16:00+08:00"
+  }
+]

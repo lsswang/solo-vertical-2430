@@ -1,0 +1,175 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "code": "PAYMENT_HASH:PAY-20261204-0001",
+      "ok": true,
+      "detail": {
+        "stored": "PAY-15568cbd9c493053",
+        "recomputed": "PAY-15568cbd9c493053"
+      }
+    },
+    {
+      "code": "CHARGE_MATH:PAY-20261204-0001",
+      "ok": true,
+      "detail": {
+        "minutes": 120,
+        "rate": 1.0,
+        "gross": 120.0,
+        "discount": 0.0,
+        "net": 120.0,
+        "stored_net": 120.0
+      }
+    },
+    {
+      "code": "PAYMENT_HASH:PAY-20261204-0002",
+      "ok": true,
+      "detail": {
+        "stored": "PAY-9790458d3363cd3f",
+        "recomputed": "PAY-9790458d3363cd3f"
+      }
+    },
+    {
+      "code": "PAYMENT_HASH:PAY-20261204-0003",
+      "ok": true,
+      "detail": {
+        "stored": "PAY-9e77e8828b4ffacc",
+        "recomputed": "PAY-9e77e8828b4ffacc"
+      }
+    },
+    {
+      "code": "CHARGE_MATH:PAY-20261204-0003",
+      "ok": true,
+      "detail": {
+        "minutes": 25,
+        "rate": 0.8,
+        "gross": 20.0,
+        "discount": 10.0,
+        "net": 10.0,
+        "stored_net": 10.0
+      }
+    },
+    {
+      "code": "PAYMENT_HASH:PAY-20261204-0004",
+      "ok": true,
+      "detail": {
+        "stored": "PAY-82578c96f310852f",
+        "recomputed": "PAY-82578c96f310852f"
+      }
+    },
+    {
+      "code": "WALLET_RECONCILE:WAL-CUST_A",
+      "ok": true,
+      "detail": {
+        "opening": 1000.0,
+        "journal_entries": 4,
+        "journal_sum_balance": 880.0,
+        "stored_balance": 880.0
+      }
+    },
+    {
+      "code": "WALLET_RECONCILE:WAL-CUST_B",
+      "ok": true,
+      "detail": {
+        "opening": 1000.0,
+        "journal_entries": 2,
+        "journal_sum_balance": 990.0,
+        "stored_balance": 990.0
+      }
+    },
+    {
+      "code": "INTERVAL_SETTLEMENT:SEAT-20261204-0001",
+      "ok": true,
+      "detail": {
+        "minutes": 120,
+        "rate": 1.0,
+        "expected_gross": 120.0,
+        "debits": 240.0,
+        "credits": 120.0,
+        "net_paid": 120.0,
+        "payments": [
+          "PAY-20261204-0001",
+          "PAY-20261204-0002",
+          "PAY-20261204-0004"
+        ]
+      }
+    },
+    {
+      "code": "INTERVAL_SETTLEMENT:SEAT-20261204-0002",
+      "ok": true,
+      "detail": {
+        "minutes": 25,
+        "rate": 0.8,
+        "expected_gross": 20.0,
+        "debits": 10.0,
+        "credits": 0.0,
+        "net_paid": 10.0,
+        "payments": [
+          "PAY-20261204-0003"
+        ]
+      }
+    },
+    {
+      "code": "PREEXISTING_EXEMPTION_PROTECTED:EXM-B-STANDING",
+      "ok": true,
+      "detail": {
+        "status": "ACTIVE",
+        "granted_at": "2026-12-01T09:00:00+08:00",
+        "lost_at": null
+      }
+    },
+    {
+      "code": "ACCOUNT_ISOLATION:WJE-0003",
+      "ok": true,
+      "detail": {
+        "entry_wallet": "WAL-CUST_A",
+        "payment_wallet": "WAL-CUST_A",
+        "customer": "CUST_A"
+      }
+    },
+    {
+      "code": "ACCOUNT_ISOLATION:WJE-0004",
+      "ok": true,
+      "detail": {
+        "entry_wallet": "WAL-CUST_A",
+        "payment_wallet": "WAL-CUST_A",
+        "customer": "CUST_A"
+      }
+    },
+    {
+      "code": "ACCOUNT_ISOLATION:WJE-0005",
+      "ok": true,
+      "detail": {
+        "entry_wallet": "WAL-CUST_B",
+        "payment_wallet": "WAL-CUST_B",
+        "customer": "CUST_B"
+      }
+    },
+    {
+      "code": "ACCOUNT_ISOLATION:WJE-0006",
+      "ok": true,
+      "detail": {
+        "entry_wallet": "WAL-CUST_A",
+        "payment_wallet": "WAL-CUST_A",
+        "customer": "CUST_A"
+      }
+    }
+  ],
+  "payment_count": 4,
+  "wallet_balances": {
+    "WAL-CUST_A": 880.0,
+    "WAL-CUST_B": 990.0
+  },
+  "net_cash_by_kind": {
+    "ORIGINAL_CHARGE": 130.0,
+    "EXEMPTION_RELIEF": -120.0,
+    "SUPPLEMENT": 120.0
+  },
+  "net_cash_by_group": {
+    "GRP_A": 120.0,
+    "GRP_B": 10.0
+  },
+  "exemption_relief_granted": 120.0,
+  "exemption_relief_clawed_back": 120.0,
+  "exemption_net_benefit": 0.0
+}

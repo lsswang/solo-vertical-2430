@@ -1,0 +1,601 @@
+{
+  "task": "2430-seat-fee-window",
+  "approach_chosen": "B_CONDITIONAL_EXEMPTION_COMMITMENT",
+  "currency": "PAPER_BC",
+  "store": "/workspace/data/seat_fee",
+  "disclaimer": "合约、费率、钱包与款项均为本地教学数据",
+  "steps": [
+    {
+      "n": 1,
+      "title": "00 播种：同款曲面片/风险线 + 班组费率 + 甲乙纸面钱包 + 乙既有五折减免",
+      "payload": {
+        "rates": [
+          {
+            "rate_id": "RATE-GRP_A",
+            "group_id": "GRP_A",
+            "group_name": "Alpha 研究组（甲，上午保价席位占用人）",
+            "rate_per_minute": 1.0,
+            "basis": "SEAT_MINUTE",
+            "currency": "PAPER_BC",
+            "effective_at": "2026-12-04T08:50:00+08:00",
+            "note": "甲合同：可按报价整段预收"
+          },
+          {
+            "rate_id": "RATE-GRP_B",
+            "group_id": "GRP_B",
+            "group_name": "Beta 研究组（乙，按用掉时长开账）",
+            "rate_per_minute": 0.8,
+            "basis": "SEAT_MINUTE",
+            "currency": "PAPER_BC",
+            "effective_at": "2026-12-04T08:50:00+08:00",
+            "note": "乙合同：只用掉多少分钟开多少账"
+          },
+          {
+            "rate_id": "RATE-GRP_DESK_DAY",
+            "group_id": "GRP_DESK_DAY",
+            "group_name": "仿真柜当日值班研究组（LIC-DAY-ONE 席位线归属）",
+            "rate_per_minute": 0.5,
+            "basis": "SEAT_MINUTE",
+            "currency": "PAPER_BC",
+            "effective_at": "2026-12-04T08:50:00+08:00",
+            "note": "席位名额/风险线归属班组，不是上午保价费的占用承担方"
+          }
+        ],
+        "wallets": [
+          {
+            "wallet_id": "WAL-CUST_A",
+            "owner_type": "CUSTOMER_RESEARCH_GROUP",
+            "customer_id": "CUST_A",
+            "customer_name": "甲",
+            "group_id": "GRP_A",
+            "group_name": "Alpha 研究组",
+            "currency": "PAPER_BC",
+            "opening_balance": 1000.0,
+            "balance": 1000.0,
+            "status": "OPEN",
+            "created_at": "2026-12-04T08:50:00+08:00",
+            "note": ""
+          },
+          {
+            "wallet_id": "WAL-CUST_B",
+            "owner_type": "CUSTOMER_RESEARCH_GROUP",
+            "customer_id": "CUST_B",
+            "customer_name": "乙",
+            "group_id": "GRP_B",
+            "group_name": "Beta 研究组",
+            "currency": "PAPER_BC",
+            "opening_balance": 1000.0,
+            "balance": 1000.0,
+            "status": "OPEN",
+            "created_at": "2026-12-04T08:50:00+08:00",
+            "note": ""
+          }
+        ],
+        "exemptions": [
+          {
+            "id": "EXM-B-STANDING",
+            "status": "ACTIVE",
+            "origin": "PREEXISTING"
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "title": "01 甲 09:45 询价、10:00 发出同一份合法确定报价（10:00-12:00，占唯一名额）",
+      "payload": {
+        "inquiry_id": "INQ-20261204-0001",
+        "commitment_id": "CMT-20261204-0001",
+        "receipt_id": "RCPT-20261204-0001",
+        "locked_price": 10.023559,
+        "surface_version_id": "SV-20261218-V1",
+        "occupation_id": "OCC-0001",
+        "risk_line_id": "LIC-DAY-ONE",
+        "valid_from": "2026-12-04T10:00:00+08:00",
+        "valid_until": "2026-12-04T12:00:00+08:00",
+        "billable_window_minutes": 120
+      }
+    },
+    {
+      "n": 3,
+      "title": "02 10:05 上午唯一一笔新减免先记成【有条件承诺】（Approach B），不直接动账",
+      "payload": {
+        "exemption_id": "EXM-A-NEW-AM",
+        "status": "CONDITIONAL_COMMITMENT",
+        "condition": "面向本报价期的一次性席位全额减免；窗口归账前核验有效保价区间真实闭合，且资格在归账时点未被收费方撤销；先记为有条件承诺，之后按甲合同预收整段再收退"
+      }
+    },
+    {
+      "n": 4,
+      "title": "03 11:40 按时重询：价格保障保留，锁定价剩余 1200 秒",
+      "payload": {
+        "kind": "LOCKED_FIRM_QUOTE",
+        "seconds_remaining": 1200,
+        "locked_price": 10.023559,
+        "receipt_id": "RCPT-20261204-0002"
+      }
+    },
+    {
+      "n": 5,
+      "title": "04 12:00 自然到期释放名额；12:05 通常查询入口重询：过期报价真正结束、仅存档",
+      "payload": {
+        "receipt_id": "RCPT-20261204-0004",
+        "protection": {
+          "kind": "EXPIRED_QUOTE_ARCHIVE_ONLY",
+          "rule": "firm quote lapsed at valid_until; the morning basis is retained as evidence but no price is protected; a new quote needs a calibratable band on the current surface"
+        },
+        "closed_at_recheck": [],
+        "slot_used_LIC_DAY_ONE": 0
+      }
+    },
+    {
+      "n": 6,
+      "title": "05 乙 12:20 取得 60 分钟计划保价席位；12:45 续询后提前结束，真实占席 25 分钟",
+      "payload": {
+        "inquiry_id": "INQ-20261204-0004",
+        "commitment_id": "CMT-20261204-0002",
+        "receipt_id": "RCPT-20261204-0005",
+        "occupation_id": "OCC-0002",
+        "risk_line_id": "LIC-BETA-SEAT",
+        "valid_from": "2026-12-04T12:20:00+08:00",
+        "valid_until": "2026-12-04T13:20:00+08:00",
+        "renew_1245": {
+          "receipt_id": "RCPT-20261204-0006",
+          "kind": "LOCKED_FIRM_QUOTE",
+          "seconds_remaining": 2100
+        },
+        "early_closed_at": "2026-12-04T12:45:00+08:00",
+        "occupation_released_at": "2026-12-04T12:45:00+08:00",
+        "real_used_minutes": 25,
+        "planned_minutes": 60
+      }
+    },
+    {
+      "n": 7,
+      "title": "06 【首单】13:05 甲整段预收扣账 120.00（原支付记录 PAY 首张），钱包 1000→880",
+      "payload": {
+        "interval_id": "SEAT-20261204-0001",
+        "payment_id": "PAY-20261204-0001",
+        "minutes": 120,
+        "rate": 1.0,
+        "gross": 120.0,
+        "discount": 0.0,
+        "net_debited": 120.0,
+        "wallet_after": 880.0
+      }
+    },
+    {
+      "n": 8,
+      "title": "07 13:10 有条件减免兑现：全额退付 120.00，甲钱包 880→1000，减免转 PROVISIONALLY_HONORED",
+      "payload": {
+        "payment_id": "PAY-20261204-0002",
+        "credit": 120.0,
+        "exemption_status": "PROVISIONALLY_HONORED",
+        "wallet_after": 1000.0
+      }
+    },
+    {
+      "n": 9,
+      "title": "08 13:15 【只缩短真实占席】乙区间计费分钟 60→25（缩短 35）；减免资格未被触碰",
+      "payload": {
+        "interval_id": "SEAT-20261204-0002",
+        "from_minutes": 60,
+        "to_minutes": 25,
+        "shortened_minutes": 35,
+        "unchanged": [
+          "commitment_id",
+          "occupation_id",
+          "risk_line_id",
+          "started_at",
+          "planned_end_at",
+          "group_id"
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "title": "09 13:16 乙按 25 分钟开账并适用【既有】五折：毛 20.00、减 10.00、净扣 10.00；既有减免仍 ACTIVE",
+      "payload": {
+        "interval_id": "SEAT-20261204-0002",
+        "payment_id": "PAY-20261204-0003",
+        "minutes": 25,
+        "rate": 0.8,
+        "gross": 20.0,
+        "exemption": "EXM-B-STANDING",
+        "discount": 10.0,
+        "net_debited": 10.0,
+        "exemption_status_after": "ACTIVE",
+        "wallet_after": 990.0
+      }
+    },
+    {
+      "n": 11,
+      "title": "10 13:25 【改减免资格】甲新减免 REVOKED（失去资格时刻 13:25）；占席仍 120 分钟不变；补收 120.00，钱包甲回到 880",
+      "payload": {
+        "exemption_id": "EXM-A-NEW-AM",
+        "status_before": "PROVISIONALLY_HONORED",
+        "status_after": "REVOKED",
+        "lost_at": "2026-12-04T13:25:00+08:00",
+        "revoke_reason": "收费窗口复核：上午唯一新减免的有条件承诺所附研究组席位资质核验未通过，资格自 13:25 起失去；SEAT-A 占席条件（10:00-12:00/120 分钟/OCC/LIC-DAY-ONE）不变",
+        "supplement_payment_id": "PAY-20261204-0004",
+        "supplement_amount": 120.0,
+        "interval_A_minutes_unchanged": 120,
+        "interval_A_status": "BILLED",
+        "wallet_A_after": 880.0
+      }
+    },
+    {
+      "n": 12,
+      "title": "11 保护规则复验：试图事后撤销乙的既有减免被服务层拒绝（PREEXISTING_EXEMPTION_PROTECTED）",
+      "payload": {
+        "attempt": "revoke EXM-B-STANDING",
+        "blocked": true,
+        "error": "PREEXISTING_EXEMPTION_PROTECTED: EXM-B-STANDING is an 既有减免 granted 2026-12-01T09:00:00+08:00; it cannot be taken away after the fact"
+      }
+    },
+    {
+      "n": 13,
+      "title": "12 复查每张扣账：哈希/算式/钱包流水/区间结算/隔离/既有减免保护",
+      "payload": {
+        "all_ok": true,
+        "checks": 15,
+        "failed": [],
+        "wallet_balances": {
+          "WAL-CUST_A": 880.0,
+          "WAL-CUST_B": 990.0
+        },
+        "net_cash_by_kind": {
+          "ORIGINAL_CHARGE": 130.0,
+          "EXEMPTION_RELIEF": -120.0,
+          "SUPPLEMENT": 120.0
+        },
+        "exemption_net_benefit": 0.0
+      }
+    }
+  ],
+  "quote_A": {
+    "inquiry_id": "INQ-20261204-0001",
+    "commitment_id": "CMT-20261204-0001",
+    "receipt_id": "RCPT-20261204-0001",
+    "locked_price": 10.023559,
+    "surface_version_id": "SV-20261218-V1",
+    "occupation_id": "OCC-0001",
+    "risk_line_id": "LIC-DAY-ONE",
+    "valid_from": "2026-12-04T10:00:00+08:00",
+    "valid_until": "2026-12-04T12:00:00+08:00",
+    "billable_window_minutes": 120
+  },
+  "renew_A_1140": {
+    "receipt_id": "RCPT-20261204-0002",
+    "protection": {
+      "kind": "LOCKED_FIRM_QUOTE",
+      "commitment_id": "CMT-20261204-0001",
+      "locked_price": 10.023559,
+      "surface_version_id": "SV-20261218-V1",
+      "valid_until": "2026-12-04T12:00:00+08:00",
+      "seconds_remaining": 1200,
+      "rule": "returning customer accepts the ORIGINAL locked price; current recomputation cannot change it"
+    }
+  },
+  "renew_A_1205": {
+    "receipt_id": "RCPT-20261204-0004",
+    "protection": {
+      "kind": "EXPIRED_QUOTE_ARCHIVE_ONLY",
+      "rule": "firm quote lapsed at valid_until; the morning basis is retained as evidence but no price is protected; a new quote needs a calibratable band on the current surface"
+    },
+    "closed_at_recheck": [],
+    "slot_used_LIC_DAY_ONE": 0
+  },
+  "quote_B_short": {
+    "inquiry_id": "INQ-20261204-0004",
+    "commitment_id": "CMT-20261204-0002",
+    "receipt_id": "RCPT-20261204-0005",
+    "occupation_id": "OCC-0002",
+    "risk_line_id": "LIC-BETA-SEAT",
+    "valid_from": "2026-12-04T12:20:00+08:00",
+    "valid_until": "2026-12-04T13:20:00+08:00",
+    "renew_1245": {
+      "receipt_id": "RCPT-20261204-0006",
+      "kind": "LOCKED_FIRM_QUOTE",
+      "seconds_remaining": 2100
+    },
+    "early_closed_at": "2026-12-04T12:45:00+08:00",
+    "occupation_released_at": "2026-12-04T12:45:00+08:00",
+    "real_used_minutes": 25,
+    "planned_minutes": 60
+  },
+  "window_A_first_order": {
+    "interval_id": "SEAT-20261204-0001",
+    "payment_id": "PAY-20261204-0001",
+    "minutes": 120,
+    "rate": 1.0,
+    "gross": 120.0,
+    "discount": 0.0,
+    "net_debited": 120.0,
+    "wallet_after": 880.0
+  },
+  "window_A_relief": {
+    "payment_id": "PAY-20261204-0002",
+    "credit": 120.0,
+    "exemption_status": "PROVISIONALLY_HONORED",
+    "wallet_after": 1000.0
+  },
+  "window_B_shorten": {
+    "interval_id": "SEAT-20261204-0002",
+    "from_minutes": 60,
+    "to_minutes": 25,
+    "shortened_minutes": 35,
+    "unchanged": [
+      "commitment_id",
+      "occupation_id",
+      "risk_line_id",
+      "started_at",
+      "planned_end_at",
+      "group_id"
+    ]
+  },
+  "window_B_bill": {
+    "interval_id": "SEAT-20261204-0002",
+    "payment_id": "PAY-20261204-0003",
+    "minutes": 25,
+    "rate": 0.8,
+    "gross": 20.0,
+    "exemption": "EXM-B-STANDING",
+    "discount": 10.0,
+    "net_debited": 10.0,
+    "exemption_status_after": "ACTIVE",
+    "wallet_after": 990.0
+  },
+  "window_A_revoke": {
+    "exemption_id": "EXM-A-NEW-AM",
+    "status_before": "PROVISIONALLY_HONORED",
+    "status_after": "REVOKED",
+    "lost_at": "2026-12-04T13:25:00+08:00",
+    "revoke_reason": "收费窗口复核：上午唯一新减免的有条件承诺所附研究组席位资质核验未通过，资格自 13:25 起失去；SEAT-A 占席条件（10:00-12:00/120 分钟/OCC/LIC-DAY-ONE）不变",
+    "supplement_payment_id": "PAY-20261204-0004",
+    "supplement_amount": 120.0,
+    "interval_A_minutes_unchanged": 120,
+    "interval_A_status": "BILLED",
+    "wallet_A_after": 880.0
+  },
+  "preexisting_protection_guard": {
+    "attempt": "revoke EXM-B-STANDING",
+    "blocked": true,
+    "error": "PREEXISTING_EXEMPTION_PROTECTED: EXM-B-STANDING is an 既有减免 granted 2026-12-01T09:00:00+08:00; it cannot be taken away after the fact"
+  },
+  "audit": {
+    "all_ok": true,
+    "payment_count": 4,
+    "wallet_balances": {
+      "WAL-CUST_A": 880.0,
+      "WAL-CUST_B": 990.0
+    },
+    "net_cash_by_kind": {
+      "ORIGINAL_CHARGE": 130.0,
+      "EXEMPTION_RELIEF": -120.0,
+      "SUPPLEMENT": 120.0
+    },
+    "net_cash_by_group": {
+      "GRP_A": 120.0,
+      "GRP_B": 10.0
+    },
+    "exemption_relief_granted": 120.0,
+    "exemption_relief_clawed_back": 120.0,
+    "exemption_net_benefit": 0.0
+  },
+  "audit_checks_failed": [],
+  "position_A": {
+    "customer_id": "CUST_A",
+    "wallet_id": "WAL-CUST_A",
+    "group_id": "GRP_A",
+    "opening_balance": 1000.0,
+    "balance": 880.0,
+    "total_debits": 240.0,
+    "total_credits": 120.0,
+    "net_paid": 120.0,
+    "payments": [
+      {
+        "payment_id": "PAY-20261204-0001",
+        "kind": "ORIGINAL_CHARGE",
+        "direction": "DEBIT",
+        "amount": 120.0,
+        "at": "2026-12-04T13:05:00+08:00",
+        "customer_id": "CUST_A",
+        "group_id": "GRP_A",
+        "interval_id": "SEAT-20261204-0001",
+        "exemption_id": null,
+        "related_payment_id": null
+      },
+      {
+        "payment_id": "PAY-20261204-0002",
+        "kind": "EXEMPTION_RELIEF",
+        "direction": "CREDIT",
+        "amount": 120.0,
+        "at": "2026-12-04T13:10:00+08:00",
+        "customer_id": "CUST_A",
+        "group_id": "GRP_A",
+        "interval_id": "SEAT-20261204-0001",
+        "exemption_id": "EXM-A-NEW-AM",
+        "related_payment_id": "PAY-20261204-0001"
+      },
+      {
+        "payment_id": "PAY-20261204-0004",
+        "kind": "SUPPLEMENT",
+        "direction": "DEBIT",
+        "amount": 120.0,
+        "at": "2026-12-04T13:25:00+08:00",
+        "customer_id": "CUST_A",
+        "group_id": "GRP_A",
+        "interval_id": "SEAT-20261204-0001",
+        "exemption_id": "EXM-A-NEW-AM",
+        "related_payment_id": "PAY-20261204-0001"
+      }
+    ],
+    "intervals": [
+      {
+        "interval_id": "SEAT-20261204-0001",
+        "commitment_id": "CMT-20261204-0001",
+        "group_id": "GRP_A",
+        "started_at": "2026-12-04T10:00:00+08:00",
+        "observed_end_at": "2026-12-04T12:00:00+08:00",
+        "end_reason": "NATURAL_EXPIRY",
+        "planned_minutes": 120,
+        "billable_minutes": 120,
+        "shortened_minutes": 0,
+        "status": "BILLED"
+      }
+    ],
+    "exemptions": [
+      {
+        "exemption_id": "EXM-A-NEW-AM",
+        "kind": "QUOTE_PERIOD_CONDITIONAL",
+        "origin": "MORNING_NEW",
+        "customer_id": "CUST_A",
+        "customer_name": "甲",
+        "group_id": "GRP_A",
+        "status": "REVOKED",
+        "benefit_type": "FULL_WAIVER",
+        "benefit_value": 1.0,
+        "granted_at": "2026-12-04T10:05:00+08:00",
+        "lost_at": "2026-12-04T13:25:00+08:00",
+        "revoke_reason": "收费窗口复核：上午唯一新减免的有条件承诺所附研究组席位资质核验未通过，资格自 13:25 起失去；SEAT-A 占席条件（10:00-12:00/120 分钟/OCC/LIC-DAY-ONE）不变"
+      }
+    ]
+  },
+  "position_B": {
+    "customer_id": "CUST_B",
+    "wallet_id": "WAL-CUST_B",
+    "group_id": "GRP_B",
+    "opening_balance": 1000.0,
+    "balance": 990.0,
+    "total_debits": 10.0,
+    "total_credits": 0.0,
+    "net_paid": 10.0,
+    "payments": [
+      {
+        "payment_id": "PAY-20261204-0003",
+        "kind": "ORIGINAL_CHARGE",
+        "direction": "DEBIT",
+        "amount": 10.0,
+        "at": "2026-12-04T13:16:00+08:00",
+        "customer_id": "CUST_B",
+        "group_id": "GRP_B",
+        "interval_id": "SEAT-20261204-0002",
+        "exemption_id": "EXM-B-STANDING",
+        "related_payment_id": null
+      }
+    ],
+    "intervals": [
+      {
+        "interval_id": "SEAT-20261204-0002",
+        "commitment_id": "CMT-20261204-0002",
+        "group_id": "GRP_B",
+        "started_at": "2026-12-04T12:20:00+08:00",
+        "observed_end_at": "2026-12-04T12:45:00+08:00",
+        "end_reason": "EARLY_CLOSE",
+        "planned_minutes": 60,
+        "billable_minutes": 25,
+        "shortened_minutes": 35,
+        "status": "BILLED"
+      }
+    ],
+    "exemptions": [
+      {
+        "exemption_id": "EXM-B-STANDING",
+        "kind": "STANDING_GROUP",
+        "origin": "PREEXISTING",
+        "customer_id": "CUST_B",
+        "customer_name": "乙",
+        "group_id": "GRP_B",
+        "status": "ACTIVE",
+        "benefit_type": "PERCENT_DISCOUNT",
+        "benefit_value": 0.5,
+        "granted_at": "2026-12-01T09:00:00+08:00",
+        "lost_at": null,
+        "revoke_reason": null
+      }
+    ]
+  },
+  "expired_probe": {
+    "returncode": 0,
+    "stdout": "Control: valid contract locks its price and a single paper slot before noon.",
+    "stderr": "",
+    "passed": true
+  },
+  "canonical_worktree": {
+    "worktree": "/workspace",
+    "desk_store": "/workspace/data/desk",
+    "available": true,
+    "canonical_quote_A": {
+      "commitment_id": "CMT-20261204-0003",
+      "customer": "甲",
+      "group": "GRP_A",
+      "state": "EXPIRED",
+      "valid_from": "2026-12-04T10:00:00+08:00",
+      "valid_until": "2026-12-04T12:00:00+08:00",
+      "locked_price": 10.023559,
+      "surface_version_id": "SV-20261218-V1",
+      "occupation_id": "OCC-0002"
+    },
+    "occupation_A": {
+      "occupation_id": "OCC-0002",
+      "status": "RELEASED",
+      "reserved_at": "2026-12-04T10:00:00+08:00",
+      "released_at": "2026-12-04T12:00:00+08:00",
+      "release_reason": "validity window elapsed"
+    },
+    "setup_answer_reservation_minutes": 120,
+    "expired_at_noon": [
+      {
+        "commitment_id": "CMT-20261204-0003",
+        "receipt_id": "RCPT-20261204-0006"
+      }
+    ],
+    "expired_probe_path": "/workspace/known_issues/expired.py"
+  },
+  "conclusion": {
+    "opening_question": "到期后的上午保价席位费应结给甲所属的 GRP_A（Alpha 研究组）账户承担；LIC-DAY-ONE 的归属班组 GRP_DESK_DAY 只提供名额/风险线，乙的 GRP_B 上午挂起报价不占席、不计保价席位费。",
+    "billed_group_for_morning_guarantee": "GRP_A",
+    "who_got_exemption_in_books": [
+      {
+        "exemption_id": "EXM-A-NEW-AM",
+        "holder": "甲 / GRP_A",
+        "final_status": "REVOKED",
+        "lost_at": "2026-12-04T13:25:00+08:00",
+        "gross_relief": 120.0,
+        "clawed_back": 120.0,
+        "net_benefit": 0.0
+      },
+      {
+        "exemption_id": "EXM-B-STANDING",
+        "holder": "乙 / GRP_B",
+        "final_status": "ACTIVE",
+        "lost_at": null,
+        "discount_applied": 10.0,
+        "net_benefit": 10.0,
+        "rule": "既有减免（2026-12-01 生效）全程未被事后拿走"
+      }
+    ],
+    "eligibility_lost_at": "2026-12-04T13:25:00+08:00（EXM-A-NEW-AM，甲的上午新减免）",
+    "account_A_final": {
+      "wallet_balance": 880.0,
+      "net_paid": 120.0,
+      "sequence": [
+        "PAY-20261204-0001 预收扣账 120.00",
+        "PAY-20261204-0002 减免退付 +120.00",
+        "PAY-20261204-0004 资格撤销补收 -120.00"
+      ],
+      "note": "全额保价费 120.00 最终由 GRP_A 承担；减免一进一出已冲平"
+    },
+    "account_B_final": {
+      "wallet_balance": 990.0,
+      "net_paid": 10.0,
+      "charge": "PAY-20261204-0003: 25 分钟 × 0.80 = 20.00，既有五折减 10.00，净扣 10.00",
+      "harmed_by_A_events": false,
+      "note": "乙账上只有自己的缩短时长扣账与既有减免；无任何甲户分录串入"
+    },
+    "audit_all_ok": true,
+    "expired_probe_passed": true,
+    "canonical_A_state": "EXPIRED"
+  }
+}

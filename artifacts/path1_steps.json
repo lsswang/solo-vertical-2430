@@ -541,6 +541,7 @@
         "lineage_id": "INQ-20261204-0003",
         "first_inquiry_id": "INQ-20261204-0003",
         "first_recorded_at": "2026-12-04T09:45:00+08:00",
+        "closed_at_recheck": [],
         "archived_surface_version_id": "SV-20261218-V1",
         "archived_patch_hash": "PATCH-28A963DFA007",
         "archived_band_unit": {

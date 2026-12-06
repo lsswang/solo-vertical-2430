@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 from .commitments import CommitmentService, CommitmentError
+from .billing import BillingService, BillingError
 from .market import MarketService
 from .model import JsonStore
 from .pricing import DomainError
@@ -31,6 +32,12 @@ def build_services(store_path: str):
     risk = RiskService(store)
     commitments = CommitmentService(store, market, risk)
     return store, market, risk, commitments
+
+
+def build_billing(store, commitments, risk):
+    # Constructed only for `seat` commands so ordinary quote-desk CLI calls
+    # never materialize the optional billing documents in a canonical store.
+    return BillingService(store, cmts=commitments, risk=risk)
 
 
 def _print(obj) -> None:
@@ -181,6 +188,20 @@ def build_parser() -> argparse.ArgumentParser:
     rl2 = rsub2.add_parser("list")
     rs = rsub2.add_parser("show")
     rs.add_argument("--id", required=True)
+
+    # seat-fee billing window (task 2430) --------------------------------
+    p = sub.add_parser("seat", help="有效保价席位费：区间/费率/钱包/减免/扣账/复查")
+    ssub = p.add_subparsers(dest="seat_cmd", required=True)
+    ssub.add_parser("rates")
+    ssub.add_parser("wallets")
+    sj = ssub.add_parser("journal")
+    sj.add_argument("--wallet", default=None)
+    ssub.add_parser("intervals")
+    ssub.add_parser("exemptions")
+    ssub.add_parser("payments")
+    sa = ssub.add_parser("audit")
+    sp = ssub.add_parser("position")
+    sp.add_argument("--customer-id", required=True)
     return parser
 
 
@@ -189,6 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     store_path = resolve_store(args)
     store, market, risk, cmts = build_services(store_path)
+    billing = build_billing(store, cmts, risk) if args.cmd == "seat" else None
     try:
         if args.cmd == "market" and args.market_cmd == "versions":
             _print(market.versions(args.expiry))
@@ -259,11 +281,28 @@ def main(argv: list[str] | None = None) -> int:
             _print(cmts.receipts())
         elif args.cmd == "receipt" and args.receipt_cmd == "show":
             _print(cmts.get_receipt(args.id))
+        elif args.cmd == "seat" and args.seat_cmd == "rates":
+            _print(billing.list_rates())
+        elif args.cmd == "seat" and args.seat_cmd == "wallets":
+            _print(billing.list_wallets())
+        elif args.cmd == "seat" and args.seat_cmd == "journal":
+            _print(billing.wallet_journal(args.wallet))
+        elif args.cmd == "seat" and args.seat_cmd == "intervals":
+            _print(billing.list_intervals())
+        elif args.cmd == "seat" and args.seat_cmd == "exemptions":
+            _print(billing.list_exemptions())
+        elif args.cmd == "seat" and args.seat_cmd == "payments":
+            _print(billing.list_payments())
+        elif args.cmd == "seat" and args.seat_cmd == "audit":
+            _print(billing.audit())
+        elif args.cmd == "seat" and args.seat_cmd == "position":
+            _print(billing.account_position(args.customer_id))
         else:  # pragma: no cover
             parser.print_help()
             return 2
         return 0
-    except (DomainError, RiskError, CommitmentError, KeyError, ValueError) as exc:
+    except (DomainError, RiskError, CommitmentError, BillingError,
+            KeyError, ValueError) as exc:
         print(json.dumps({"ok": False, "error_type": type(exc).__name__,
                           "message": str(exc)}, ensure_ascii=False, indent=2),
               file=sys.stderr)

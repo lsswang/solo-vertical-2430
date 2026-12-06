@@ -132,10 +132,30 @@ class CommitmentService:
         linked = [c for c in self.store.load_list("commitments")
                   if c.get("source_inquiry_id") == old_inquiry_id
                   or c.get("lineage_id") == old["lineage_id"]]
+        # The ordinary inquiry recheck is itself a lifecycle entry: a firm
+        # quote whose validity window has closed must END HERE — transition to
+        # EXPIRED and release its slot/risk through the same expiry path —
+        # rather than leaving a stale FIRM_QUOTED snapshot that still occupies
+        # the seat. An on-time return (at <= valid_until) is never touched and
+        # keeps its locked price protection.
+        closed_at_entry: list[str] = []
+        for c in linked:
+            if c["state"] == CommitmentState.FIRM_QUOTED and c.get("valid_until") \
+                    and parse_ts(c["valid_until"]) <= now:
+                closed = self.expire_one(
+                    c["commitment_id"], at=at,
+                    reason=f"validity ended {c['valid_until']}; closed at the "
+                           f"normal inquiry recheck {at}")
+                closed_at_entry.append(closed["commitment_id"])
+        if closed_at_entry:
+            linked = [c for c in self.store.load_list("commitments")
+                      if c.get("source_inquiry_id") == old_inquiry_id
+                      or c.get("lineage_id") == old["lineage_id"]]
         rights: dict[str, Any] = {
             "lineage_id": old["lineage_id"],
             "first_inquiry_id": old_inquiry_id,
             "first_recorded_at": old["created_at"],
+            "closed_at_recheck": closed_at_entry,
             "archived_surface_version_id": old["surface_version_id"],
             "archived_patch_hash": old["patch_hash"],
             "archived_band_unit": old["band"]["band_unit"],

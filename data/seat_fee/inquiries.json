@@ -1,0 +1,496 @@
+[
+  {
+    "inquiry_id": "INQ-20261204-0001",
+    "lineage_id": "INQ-20261204-0001",
+    "customer_id": "CUST_A",
+    "customer_name": "甲",
+    "group": "GRP_A",
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 90.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "market_time": "2026-12-04T09:45:00+08:00",
+    "surface_version_id": "SV-20261218-V1",
+    "patch_hash": "PATCH-28A963DFA007",
+    "band": {
+      "contract": {
+        "expiry": "2026-12-18",
+        "strike": 90.0,
+        "option_type": "CALL",
+        "qty": 1,
+        "multiplier": 1.0
+      },
+      "market_time": "2026-12-04T09:45:00+08:00",
+      "surface_version_id": "SV-20261218-V1",
+      "patch_hash": "PATCH-28A963DFA007",
+      "source": "EXCH-FEED/AM-20261204 (有来源的原带)",
+      "domain": {
+        "version_id": "SV-20261218-V1",
+        "patch_hash": "PATCH-28A963DFA007",
+        "expiry": "2026-12-18",
+        "forward": 100.0,
+        "min_strike": 90,
+        "max_strike": 110,
+        "anchor_strikes": [
+          90,
+          100,
+          110
+        ],
+        "effective_anchor_rows": [
+          {
+            "strike": 90,
+            "effective_at": "2026-12-04T09:00:03+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          },
+          {
+            "strike": 100,
+            "effective_at": "2026-12-04T09:00:00+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          },
+          {
+            "strike": 110,
+            "effective_at": "2026-12-04T09:00:07+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          }
+        ],
+        "extrapolation": "FORBIDDEN"
+      },
+      "pricing_inputs": {
+        "forward": 100.0,
+        "rate": 0.02,
+        "day_count": "ACT/365",
+        "t_years": 0.038955479
+      },
+      "vol_legs": {
+        "bid_vol": 0.235,
+        "ask_vol": 0.255,
+        "mid_vol": 0.245,
+        "basis_bid": "anchor",
+        "basis_ask": "anchor",
+        "interpolation_segment": null
+      },
+      "greeks": {
+        "price": 10.015993,
+        "delta": 0.985436,
+        "gamma": 0.0072817,
+        "vega": 0.694972,
+        "d1": 2.203029,
+        "d2": 2.154673,
+        "t_years": 0.038955479,
+        "sigma": 0.245,
+        "forward": 100.0,
+        "strike": 90.0,
+        "rate": 0.02
+      },
+      "band_unit": {
+        "bid": 10.009699,
+        "mid": 10.015993,
+        "ask": 10.023631
+      },
+      "band_total": {
+        "bid": 10.0097,
+        "mid": 10.016,
+        "ask": 10.0236
+      },
+      "impact_usage": {
+        "risk_units": 98.5436,
+        "delta": 0.985436,
+        "gamma": 0.0072817,
+        "vega_per_vol_point": 0.00695,
+        "notional": 9000.0,
+        "convention": "risk_units = |Delta_mid| * F * qty * multiplier (delta-equivalent risk charge on the posted line)"
+      },
+      "formula": "Black76 CALL: C=e^-rT(F N(d1)-K N(d2)); d1=(ln(F/K)+0.5 sigma^2 T)/(sigma sqrt T)"
+    },
+    "status": "RENEWED",
+    "idem_key": "SEAT-A-MORNING-INQ-90",
+    "note": "计费演练复用题面同一份甲 K=90 合法报价",
+    "related_commitment_ids": [
+      "CMT-20261204-0001"
+    ],
+    "created_at": "2026-12-04T09:45:00+08:00",
+    "events": [
+      {
+        "at": "2026-12-04T09:45:00+08:00",
+        "type": "INQUIRY_RECORDED",
+        "detail": {
+          "strike": 90,
+          "expiry": "2026-12-18",
+          "band_unit": {
+            "bid": 10.009699,
+            "mid": 10.015993,
+            "ask": 10.023631
+          },
+          "surface_version_id": "SV-20261218-V1"
+        }
+      },
+      {
+        "at": "2026-12-04T11:40:00+08:00",
+        "type": "INQUIRY_RENEWED",
+        "detail": {
+          "note": "甲十二点前按时回头，限时重询"
+        }
+      },
+      {
+        "at": "2026-12-04T12:05:00+08:00",
+        "type": "INQUIRY_RENEWED",
+        "detail": {
+          "note": "到期后通常查询入口重询（随题到期小测同路径）"
+        }
+      }
+    ]
+  },
+  {
+    "inquiry_id": "INQ-20261204-0002",
+    "lineage_id": "INQ-20261204-0001",
+    "customer_id": "CUST_A",
+    "customer_name": "甲",
+    "group": "GRP_A",
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 90.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "market_time": "2026-12-04T11:40:00+08:00",
+    "surface_version_id": null,
+    "patch_hash": null,
+    "band": null,
+    "current_basis_rejection": {
+      "ok": false,
+      "error": "DomainError",
+      "message": "OUTSIDE_CALIBRATION_DOMAIN: strike 90.0 not in [99, 121] on SV-20261218-V2 (expiry 2026-12-18); no wing extrapolation"
+    },
+    "status": "RENEWED_UNCALIBRATABLE",
+    "idem_key": null,
+    "note": "renewal shell of INQ-20261204-0001: 甲十二点前按时回头，限时重询",
+    "related_commitment_ids": [],
+    "created_at": "2026-12-04T11:40:00+08:00",
+    "events": [
+      {
+        "at": "2026-12-04T11:40:00+08:00",
+        "type": "INQUIRY_RENEWED_UNCALIBRATABLE",
+        "detail": {
+          "rejection": {
+            "ok": false,
+            "error": "DomainError",
+            "message": "OUTSIDE_CALIBRATION_DOMAIN: strike 90.0 not in [99, 121] on SV-20261218-V2 (expiry 2026-12-18); no wing extrapolation"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "inquiry_id": "INQ-20261204-0003",
+    "lineage_id": "INQ-20261204-0001",
+    "customer_id": "CUST_A",
+    "customer_name": "甲",
+    "group": "GRP_A",
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 90.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "market_time": "2026-12-04T12:05:00+08:00",
+    "surface_version_id": null,
+    "patch_hash": null,
+    "band": null,
+    "current_basis_rejection": {
+      "ok": false,
+      "error": "DomainError",
+      "message": "OUTSIDE_CALIBRATION_DOMAIN: strike 90.0 not in [99, 121] on SV-20261218-V2 (expiry 2026-12-18); no wing extrapolation"
+    },
+    "status": "RENEWED_UNCALIBRATABLE",
+    "idem_key": null,
+    "note": "renewal shell of INQ-20261204-0001: 到期后通常查询入口重询（随题到期小测同路径）",
+    "related_commitment_ids": [],
+    "created_at": "2026-12-04T12:05:00+08:00",
+    "events": [
+      {
+        "at": "2026-12-04T12:05:00+08:00",
+        "type": "INQUIRY_RENEWED_UNCALIBRATABLE",
+        "detail": {
+          "rejection": {
+            "ok": false,
+            "error": "DomainError",
+            "message": "OUTSIDE_CALIBRATION_DOMAIN: strike 90.0 not in [99, 121] on SV-20261218-V2 (expiry 2026-12-18); no wing extrapolation"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "inquiry_id": "INQ-20261204-0004",
+    "lineage_id": "INQ-20261204-0004",
+    "customer_id": "CUST_B",
+    "customer_name": "乙",
+    "group": "GRP_B",
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 100.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "market_time": "2026-12-04T12:15:00+08:00",
+    "surface_version_id": "SV-20261218-V1",
+    "patch_hash": "PATCH-28A963DFA007",
+    "band": {
+      "contract": {
+        "expiry": "2026-12-18",
+        "strike": 100.0,
+        "option_type": "CALL",
+        "qty": 1,
+        "multiplier": 1.0
+      },
+      "market_time": "2026-12-04T12:15:00+08:00",
+      "surface_version_id": "SV-20261218-V1",
+      "patch_hash": "PATCH-28A963DFA007",
+      "source": "EXCH-FEED/AM-20261204 (有来源的原带)",
+      "domain": {
+        "version_id": "SV-20261218-V1",
+        "patch_hash": "PATCH-28A963DFA007",
+        "expiry": "2026-12-18",
+        "forward": 100.0,
+        "min_strike": 90,
+        "max_strike": 110,
+        "anchor_strikes": [
+          90,
+          100,
+          110
+        ],
+        "effective_anchor_rows": [
+          {
+            "strike": 90,
+            "effective_at": "2026-12-04T09:00:03+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          },
+          {
+            "strike": 100,
+            "effective_at": "2026-12-04T09:00:00+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          },
+          {
+            "strike": 110,
+            "effective_at": "2026-12-04T09:00:07+08:00",
+            "source": "EXCH-FEED/AM-20261204 (有来源的原带)"
+          }
+        ],
+        "extrapolation": "FORBIDDEN"
+      },
+      "pricing_inputs": {
+        "forward": 100.0,
+        "rate": 0.02,
+        "day_count": "ACT/365",
+        "t_years": 0.038670091
+      },
+      "vol_legs": {
+        "bid_vol": 0.185,
+        "ask_vol": 0.205,
+        "mid_vol": 0.195,
+        "basis_bid": "anchor",
+        "basis_ask": "anchor",
+        "interpolation_segment": null
+      },
+      "greeks": {
+        "price": 1.528515,
+        "delta": 0.507256,
+        "gamma": 0.10393747,
+        "vega": 7.837579,
+        "d1": 0.019173,
+        "d2": -0.019173,
+        "t_years": 0.038670091,
+        "sigma": 0.195,
+        "forward": 100.0,
+        "strike": 100.0,
+        "rate": 0.02
+      },
+      "band_unit": {
+        "bid": 1.450139,
+        "mid": 1.528515,
+        "ask": 1.60689
+      },
+      "band_total": {
+        "bid": 1.4501,
+        "mid": 1.5285,
+        "ask": 1.6069
+      },
+      "impact_usage": {
+        "risk_units": 50.7256,
+        "delta": 0.507256,
+        "gamma": 0.10393747,
+        "vega_per_vol_point": 0.078376,
+        "notional": 10000.0,
+        "convention": "risk_units = |Delta_mid| * F * qty * multiplier (delta-equivalent risk charge on the posted line)"
+      },
+      "formula": "Black76 CALL: C=e^-rT(F N(d1)-K N(d2)); d1=(ln(F/K)+0.5 sigma^2 T)/(sigma sqrt T)"
+    },
+    "status": "RENEWED",
+    "idem_key": "SEAT-B-INQ-100-SHORT",
+    "note": "乙在 Beta 班组席位线的短时保价询价（原带中档锚）",
+    "related_commitment_ids": [
+      "CMT-20261204-0002"
+    ],
+    "created_at": "2026-12-04T12:15:00+08:00",
+    "events": [
+      {
+        "at": "2026-12-04T12:15:00+08:00",
+        "type": "INQUIRY_RECORDED",
+        "detail": {
+          "strike": 100,
+          "expiry": "2026-12-18",
+          "band_unit": {
+            "bid": 1.450139,
+            "mid": 1.528515,
+            "ask": 1.60689
+          },
+          "surface_version_id": "SV-20261218-V1"
+        }
+      },
+      {
+        "at": "2026-12-04T12:45:00+08:00",
+        "type": "INQUIRY_RENEWED",
+        "detail": {
+          "note": "乙 12:45 续询确认"
+        }
+      }
+    ]
+  },
+  {
+    "inquiry_id": "INQ-20261204-0005",
+    "lineage_id": "INQ-20261204-0004",
+    "customer_id": "CUST_B",
+    "customer_name": "乙",
+    "group": "GRP_B",
+    "contract": {
+      "expiry": "2026-12-18",
+      "strike": 100.0,
+      "option_type": "CALL",
+      "qty": 1,
+      "multiplier": 1.0
+    },
+    "market_time": "2026-12-04T12:45:00+08:00",
+    "surface_version_id": "SV-20261218-V2",
+    "patch_hash": "PATCH-0D22FBB7EC4B",
+    "band": {
+      "contract": {
+        "expiry": "2026-12-18",
+        "strike": 100.0,
+        "option_type": "CALL",
+        "qty": 1,
+        "multiplier": 1.0
+      },
+      "market_time": "2026-12-04T12:45:00+08:00",
+      "surface_version_id": "SV-20261218-V2",
+      "patch_hash": "PATCH-0D22FBB7EC4B",
+      "source": "EXCH-FEED/JUMP-1100-CORRECTION (远期跳新档+波幅更正)",
+      "domain": {
+        "version_id": "SV-20261218-V2",
+        "patch_hash": "PATCH-0D22FBB7EC4B",
+        "expiry": "2026-12-18",
+        "forward": 110.0,
+        "min_strike": 99,
+        "max_strike": 121,
+        "anchor_strikes": [
+          99,
+          110,
+          121
+        ],
+        "effective_anchor_rows": [
+          {
+            "strike": 99,
+            "effective_at": "2026-12-04T11:00:00+08:00",
+            "source": "EXCH-FEED/JUMP-1100-CORRECTION (远期跳新档+波幅更正)"
+          },
+          {
+            "strike": 110,
+            "effective_at": "2026-12-04T11:00:00+08:00",
+            "source": "EXCH-FEED/JUMP-1100-CORRECTION (远期跳新档+波幅更正)"
+          },
+          {
+            "strike": 121,
+            "effective_at": "2026-12-04T11:00:00+08:00",
+            "source": "EXCH-FEED/JUMP-1100-CORRECTION (远期跳新档+波幅更正)"
+          }
+        ],
+        "extrapolation": "FORBIDDEN"
+      },
+      "pricing_inputs": {
+        "forward": 110.0,
+        "rate": 0.02,
+        "day_count": "ACT/365",
+        "t_years": 0.038613014
+      },
+      "vol_legs": {
+        "bid_vol": 0.216364,
+        "ask_vol": 0.236364,
+        "mid_vol": 0.226364,
+        "basis_bid": "interpolated",
+        "basis_ask": "interpolated",
+        "interpolation_segment": [
+          99,
+          110
+        ]
+      },
+      "greeks": {
+        "price": 10.019052,
+        "delta": 0.984044,
+        "gamma": 0.00782035,
+        "vega": 0.827088,
+        "d1": 2.164962,
+        "d2": 2.120481,
+        "t_years": 0.038613014,
+        "sigma": 0.22636363636363638,
+        "forward": 110.0,
+        "strike": 100.0,
+        "rate": 0.02
+      },
+      "band_unit": {
+        "bid": 10.011599,
+        "mid": 10.019052,
+        "ask": 10.02818
+      },
+      "band_total": {
+        "bid": 10.0116,
+        "mid": 10.0191,
+        "ask": 10.0282
+      },
+      "impact_usage": {
+        "risk_units": 108.2449,
+        "delta": 0.984044,
+        "gamma": 0.00782035,
+        "vega_per_vol_point": 0.008271,
+        "notional": 11000.0,
+        "convention": "risk_units = |Delta_mid| * F * qty * multiplier (delta-equivalent risk charge on the posted line)"
+      },
+      "formula": "Black76 CALL: C=e^-rT(F N(d1)-K N(d2)); d1=(ln(F/K)+0.5 sigma^2 T)/(sigma sqrt T)"
+    },
+    "status": "RECORDED",
+    "idem_key": null,
+    "note": "renewal of INQ-20261204-0004: 乙 12:45 续询确认",
+    "related_commitment_ids": [],
+    "created_at": "2026-12-04T12:45:00+08:00",
+    "events": [
+      {
+        "at": "2026-12-04T12:45:00+08:00",
+        "type": "INQUIRY_RECORDED",
+        "detail": {
+          "strike": 100.0,
+          "expiry": "2026-12-18",
+          "band_unit": {
+            "bid": 10.011599,
+            "mid": 10.019052,
+            "ask": 10.02818
+          },
+          "surface_version_id": "SV-20261218-V2"
+        }
+      }
+    ]
+  }
+]
